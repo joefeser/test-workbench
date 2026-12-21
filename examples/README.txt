@@ -14,3 +14,9 @@ team is an explicit assertion of ownership of every included repository
 when no ownership file is present. external is a semicolon list of confirmed
 external IDs when there is no producer sidecar. Leave unknown values blank.
 Use --full to bypass the scan cache. See Guide.html for recovery instructions.
+Git check fetches and scans trunk. Leave trunk empty for main then dev.
+Git update permits a fast-forward only with both --online and --fast-forward.
+Use existing Git authentication. The remote field is for NuGet only.
+dataRoot holds generated durable data outside inputs and report output.
+parallel defaults to 2. Use --saved --parallel 4 or --saved --rescan-only River.Api.
+Keep the same effective profile and network mode for targeted reuse.

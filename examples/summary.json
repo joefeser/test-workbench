@@ -1,8 +1,21 @@
 {
+  "covered": 3,
   "schema": "estate-summary.v1",
   "live": true,
   "online": false,
   "build": "build",
+  "fastForward": false,
+  "trunk": "",
+  "parallel": 2,
+  "target": "",
+  "storage": "/private/tmp/ua-STRLUB/Evidence/B09E4E4D115914C93BD8",
+  "absent": 0,
+  "metrics": {
+    "scanPeak": 2,
+    "fetchPeak": 0,
+    "retries": 0,
+    "seconds": 6.2668004
+  },
   "gitMode": "local",
   "full": false,
   "repositories": 3,
@@ -21,7 +34,7 @@
   "phase1": 2,
   "review": 1,
   "verify": 1,
-  "seconds": 10.4,
+  "seconds": 8.1,
   "planError": "",
   "catalogNote": ""
 }

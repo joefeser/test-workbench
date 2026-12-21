@@ -63,10 +63,10 @@ $('#summary').textContent=reviewed.filter(r=>r[9]==='Review').length+' Phase 1 u
 if(data.live)$('#stamp').textContent=(data.summary.online?'Network enabled':'Offline')+' · '+data.summary.scanned+' scans · '+data.summary.cached+' cached · '+data.time;
 $('#policy').textContent=data.policy+' · Available versions reflect local cache evidence. Current means the declared pin. Internal prefixes are hints only. '+data.prefix;
 $('#digest').textContent='Graph SHA-256 '+data.digest;
-const alerts=[data.planError,data.catalogNote,missing?missing+(missing===1?' repository without a plan':' repositories without plans'):'',skips?skips+' skipped checkouts':'',unordered?unordered+' repositories blocked by cycles':''].filter(Boolean);
+const alerts=[data.summary?.target?'Only '+data.summary.target+' refreshed. Other snapshots have unchecked freshness':'',data.summary?.absent?data.summary.absent+' assigned repositories absent from scans (see Scope & scans)':'',data.planError,data.catalogNote,missing?missing+(missing===1?' repository without a plan':' repositories without plans'):'',skips?skips+' skipped checkouts':'',unordered?unordered+' repositories blocked by cycles':''].filter(Boolean);
 if(alerts.length){$('#warning').hidden=false;$('#warning').textContent=alerts.join(' · ')+'. Check coverage and blockers before handing off.';}
 for(const [label,num,sub] of [
- data.live?['Repository coverage',catalog.length+' / '+omitted.filter(x=>['scanned','skipped'].includes(x[1])).length,'In graph / in scope']:['Repository coverage',(catalog.length-missing)+' / '+catalog.length,'With plans / in graph'],
+ data.live?['Repository coverage',data.summary.covered+' / '+omitted.filter(x=>['scanned','skipped'].includes(x[1])).length,'Scanned or reused / in scope']:['Repository coverage',(catalog.length-missing)+' / '+catalog.length,'With plans / in graph'],
  ['Observed phases',depth,unordered+' unordered repositories'],
  ['Named exclusions',excluded.length,data.manifest?skips+' skipped in scan ledger':'Skipped count unknown · no ledger'],
  ['Graph unknowns',gaps.length,'See evidence gaps for details']]){

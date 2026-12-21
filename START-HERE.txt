@@ -26,13 +26,19 @@ a change. Check failed scans before using any order.
 Use trusted repositories only. Even analysis can evaluate MSBuild code.
 The workbench copies source files, skips links and runs tools on copies.
 A copy is not a security sandbox. Use an approved network-isolated host
-when network denial must be enforced. Git defaults to local. Optional
-updates obtain a new upstream snapshot, never pull into your checkout.
-Configured network access requires confirmation each run or --online.
-No package apply, publishing, source uploads or credential setup.
+when network denial must be enforced. Git defaults to local working files.
+Choose check to fetch using existing Git SSH aliases or helpers and scan
+fetched main then dev, or specify a branch. Update also offers to advance
+clean matching checkouts. Both require network consent each run. Accept
+the separate fast-forward prompt only to change checkout files. Dirty or
+unsuitable checkouts stay in place. Online scans exclude local edits.
+Read Git-audit.md for metadata writes, recovery and remaining differences.
 
-A or R rescans changed inputs. F forces fresh live scans. Retain previous
-Report-* folders referenced by discovery.json. summary.json and
+Keep DATA separate from REPORTS. Read Migration.md before upgrading.
+Advanced setup selects a durable data root and worker count (default 2).
+A or R checks all inputs. F forces new scans. T refreshes one checkout
+using prior evidence for others. E edits a setting. Completed live reports
+can be removed independently of DATA. Save exports first. summary.json and
 inventory.json are the comparison files. Treat evidence, logs and exports
 as private source-derived material. Do not select Joe's prior baseline as
 the output directory. Kit #75 stays held. Native Windows execution pending.

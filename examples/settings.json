@@ -13,6 +13,9 @@
   "external": "",
   "build": "restore",
   "git": "local",
+  "trunk": "",
   "remote": "",
+  "dataRoot": "D:\\UAData",
+  "parallel": 2,
   "output": "D:\\UAResults"
 }

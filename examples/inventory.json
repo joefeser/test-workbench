@@ -64,7 +64,7 @@
       "consumers": "River.Api",
       "concerns": "",
       "plan": "Yes",
-      "revision": "958be4edad5c181d36eb6daef73e2089918580c5",
+      "revision": "fd4f840b234ef4c3ff9e103906a59955c59f41fc",
       "contentSha256": "db6a455fc0fff955c8002138de6a825ce0c80a1b97365d459ea6249852449142"
     },
     {
@@ -75,7 +75,7 @@
       "consumers": "",
       "concerns": "Verify producer: Pending.Vendor",
       "plan": "Yes",
-      "revision": "5ba32aff25762406795c5e858816f05779bb4bbd",
+      "revision": "a26e22f6ca40221452265bddc5ec43d89472c78b",
       "contentSha256": "57e06a74a5c20e8b70ac0a3ea5b102c1023b9c47b949711a8b48b532a8b6b461"
     },
     {
@@ -86,7 +86,7 @@
       "consumers": "",
       "concerns": "",
       "plan": "Yes",
-      "revision": "b098aa89d6fce089a9c4a04a35a2b130f70a1bb0",
+      "revision": "35e33e76efd2dba7334f5357d400d34947f687cf",
       "contentSha256": "40114aa61730058b4d5f7deffbeea4af7abfaf869b38892351b2c38f853dfb02"
     }
   ],
@@ -267,7 +267,7 @@
         "kind": "package-reference",
         "path": "River.Api.csproj",
         "line": 4,
-        "commitSha": "b098aa89d6fce089a9c4a04a35a2b130f70a1bb0"
+        "commitSha": "35e33e76efd2dba7334f5357d400d34947f687cf"
       },
       "declaredConstraint": "1.0.0",
       "constraintSource": "Project"
@@ -321,7 +321,7 @@
         "kind": "package-reference",
         "path": "River.Contracts.csproj",
         "line": 4,
-        "commitSha": "958be4edad5c181d36eb6daef73e2089918580c5"
+        "commitSha": "fd4f840b234ef4c3ff9e103906a59955c59f41fc"
       },
       "declaredConstraint": "1.0.0",
       "constraintSource": "Project"
@@ -355,7 +355,7 @@
         "kind": "package-reference",
         "path": "Warehouse.Sync.csproj",
         "line": 4,
-        "commitSha": "5ba32aff25762406795c5e858816f05779bb4bbd"
+        "commitSha": "a26e22f6ca40221452265bddc5ec43d89472c78b"
       },
       "declaredConstraint": "1.0.0",
       "constraintSource": "Project"
@@ -423,7 +423,7 @@
       "projects": [
         "River.Api.csproj"
       ],
-      "commitSha": "b098aa89d6fce089a9c4a04a35a2b130f70a1bb0",
+      "commitSha": "35e33e76efd2dba7334f5357d400d34947f687cf",
       "path": "River.Api.csproj",
       "eligibility": "corroborated"
     },
@@ -437,7 +437,7 @@
       "projects": [
         "River.Contracts.csproj"
       ],
-      "commitSha": "958be4edad5c181d36eb6daef73e2089918580c5",
+      "commitSha": "fd4f840b234ef4c3ff9e103906a59955c59f41fc",
       "path": "River.Contracts.csproj",
       "eligibility": "corroborated"
     },
@@ -451,7 +451,7 @@
       "projects": [
         "Warehouse.Sync.csproj"
       ],
-      "commitSha": "5ba32aff25762406795c5e858816f05779bb4bbd",
+      "commitSha": "a26e22f6ca40221452265bddc5ec43d89472c78b",
       "path": "Warehouse.Sync.csproj",
       "eligibility": "corroborated"
     }
@@ -475,7 +475,7 @@
       "Assignee": "",
       "Outcome": "",
       "Published version": "",
-      "Evidence revision": "958be4edad5c181d36eb6daef73e2089918580c5",
+      "Evidence revision": "fd4f840b234ef4c3ff9e103906a59955c59f41fc",
       "UA status": "would-update",
       "Scope": "Synthetic review only",
       "Evidence gaps": "",
@@ -499,7 +499,7 @@
       "Assignee": "",
       "Outcome": "",
       "Published version": "",
-      "Evidence revision": "5ba32aff25762406795c5e858816f05779bb4bbd",
+      "Evidence revision": "a26e22f6ca40221452265bddc5ec43d89472c78b",
       "UA status": "would-update",
       "Scope": "Synthetic review only",
       "Evidence gaps": "pack-dependency-unevidenced",
@@ -523,7 +523,7 @@
       "Assignee": "",
       "Outcome": "",
       "Published version": "",
-      "Evidence revision": "b098aa89d6fce089a9c4a04a35a2b130f70a1bb0",
+      "Evidence revision": "35e33e76efd2dba7334f5357d400d34947f687cf",
       "UA status": "would-update",
       "Scope": "Synthetic review only",
       "Evidence gaps": "",
@@ -549,7 +549,7 @@
       "Assignee": "",
       "Outcome": "",
       "Published version": "",
-      "Evidence revision": "958be4edad5c181d36eb6daef73e2089918580c5",
+      "Evidence revision": "fd4f840b234ef4c3ff9e103906a59955c59f41fc",
       "UA status": "would-update",
       "Scope": "Synthetic review only",
       "Evidence gaps": "",
@@ -573,7 +573,7 @@
       "Assignee": "",
       "Outcome": "",
       "Published version": "",
-      "Evidence revision": "5ba32aff25762406795c5e858816f05779bb4bbd",
+      "Evidence revision": "a26e22f6ca40221452265bddc5ec43d89472c78b",
       "UA status": "would-update",
       "Scope": "Synthetic review only",
       "Evidence gaps": "pack-dependency-unevidenced",
@@ -595,6 +595,7 @@
   "exclusions": [
     "Legacy.Archive"
   ],
+  "absent": [],
   "failures": [],
   "planError": "",
   "catalogNote": ""
