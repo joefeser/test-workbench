@@ -1,14 +1,24 @@
 UA ESTATE WORKBENCH    Private planning    TraceMap CLI + UA 4bb7d3f
 
-Extract the whole ZIP to a short path such as C:\UA. Use these directions
-before Guide.html (the screenshots predate incremental native restore).
+Extract the whole ZIP to a short path such as C:\UA. Read Migration.md first
+if you have a UA-Incremental installation. Leave running jobs alone.
 Windows defaults on C: are C:\UAData, C:\UAData\Settings and C:\UAReports.
 Close older runs. Use P for an existing live profile. If offered, approve
 moving the matching legacy estate from AppData. Old reports stay put.
-P uses retained observations, no fetch/restore/build or remote catalog call.
+P opens a historical snapshot. The first P on UA-Incremental reconstructs
+from receipts and saved inputs. No Git, restore, build or remote probe.
+K updates the catalog and plan from retained scans. Approve a configured
+remote catalog only if sending package IDs there is permitted.
 R checks for changes and reuses unchanged scans. T forces one checkout.
-F forces fresh scans, restores/builds as configured and catalog refresh.
-Use F after changing user NuGet settings or external build prerequisites.
+After R exits, see timings.json in the new report folder for aggregate
+milliseconds and cache decisions. Worker times overlap; do not sum them.
+UA.log includes the breakdown. Keep it and discovery.json local: they
+contain identifying details. Discovery lists each decision and workerMs.
+P is historical. Legacy pointers alone cannot prove full estate coverage.
+F explicitly forces all scans and configured restores/builds. K suffices
+for ordinary catalog refresh. Select T for a single uncertain resolution.
+Use Phase1-Upgrades.csv for Review and Phase1-Evidence.csv for Verify.
+Check Investigate.csv and Absent.csv before assigning anything.
 You need Git for Windows, .NET SDK 10 and the SDKs/targeting packs
 your projects require. The runtime alone is insufficient. Prerequisites.cmd
 checks locally, then offers an optional online WinGet install. Only use
