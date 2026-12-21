@@ -42,7 +42,9 @@ NuGet cache, including credential providers. Use trusted code only.
 The SDK looks up settings from the original checkout at the corresponding
 solution/project directory, even for fetched code. No config is copied.
 Authenticate first; interactive login is not available. The scanner
-remains isolated. Native restore/build logs retain only exit and error codes.
+remains isolated. Follow logs/<checkout>.log in the current report while
+running. Native logs include stage, target, elapsed time, selected progress
+and error details including missing package IDs, not raw provider output.
 
 Native modes re-run restore on refresh because user settings and sources
 can change. The mode gets a separate evidence store. Workbench feed fields
