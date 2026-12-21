@@ -1,12 +1,20 @@
 UA ESTATE WORKBENCH    Private planning    TraceMap CLI + UA 4bb7d3f
 
-Extract the whole ZIP to a short path such as C:\UA. Open Guide.html.
+Extract the whole ZIP to a short path such as C:\UA. Use these directions
+before Guide.html (the screenshots predate incremental native restore).
+Windows defaults on C: are C:\UAData, C:\UAData\Settings and C:\UAReports.
+Close older runs. Use P for an existing live profile. If offered, approve
+moving the matching legacy estate from AppData. Old reports stay put.
+P uses retained observations, no fetch/restore/build or remote catalog call.
+R checks for changes and reuses unchanged scans. T forces one checkout.
+F forces fresh scans, restores/builds as configured and catalog refresh.
+Use F after changing user NuGet settings or external build prerequisites.
 You need Git for Windows, .NET SDK 10 and the SDKs/targeting packs
 your projects require. The runtime alone is insufficient. Prerequisites.cmd
 checks locally, then offers an optional online WinGet install. Only use
 that option with approval. On macOS run sh Start.command.
 
-Double-click Start.cmd and choose W even if you have older saved paths.
+Double-click Start.cmd and choose W if you have no existing live profile.
 Use a local repository root. Pick children for one checkout per folder.
 Supply any scope exclusions, internal package prefixes and local feeds.
 A previous estate, JSON scans, SQLite databases and reports are unnecessary.
@@ -46,7 +54,9 @@ Read Git-audit.md for metadata writes, recovery and remaining differences.
 Keep DATA separate from REPORTS. Read Migration.md before upgrading.
 Advanced setup selects a durable data root and worker count (default 2).
 A or R checks all inputs. F forces new scans. T refreshes one checkout
-using prior evidence for others. E edits a setting. Completed live reports
+using prior evidence for others. E edits a setting. At the W/E confirmation
+choose S to save without scanning, Y to save before scanning, or N to cancel.
+For native modes answer N at network consent if saving only. Completed live reports
 can be removed independently of DATA. Save exports first. summary.json and
 inventory.json are the comparison files. Treat evidence, logs and exports
 as private source-derived material. Do not select Joe's prior baseline as

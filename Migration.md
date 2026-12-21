@@ -1,4 +1,21 @@
-# Moving from UA-TraceMap-Git (646914c)
+# Incremental Windows workbench
+
+Use Start.cmd on C: for C:\UAData\Settings\paths.json, C:\UAData and
+C:\UAReports. The old UA_WORKBENCH_HOME override still wins if explicitly set.
+Close earlier runs. P reuses retained evidence without contacting remotes.
+If prompted, Y moves the matching default AppData estate on the same volume
+without deleting old reports. N stops without moving anything. Custom paths
+outside the user profile persist. Use a private, writable drive.
+
+R checks Git tips in online modes or hashes local files in local mode.
+Unchanged inputs reuse retained resolution, including native builds.
+This does not establish current feed contents. Use F for a new resolution,
+changed credentials, external inputs or a remote catalog refresh. T forces
+one checkout. Use R for missing evidence. Native NuGet still uses the
+operator's normal global packages and authentication; workbench scan data
+and the native HTTP cache are separate from that user-managed cache.
+
+## Moving from UA-TraceMap-Git (646914c)
 
 1. Keep the old ZIP, old Report-* directories, historical baselines and
    any exported assignments. Save a private copy of the previous profile
@@ -46,8 +63,7 @@ remains isolated. Follow logs/<checkout>.log in the current report while
 running. Native logs include stage, target, elapsed time, selected progress
 and error details including missing package IDs, not raw provider output.
 
-Native modes re-run restore on refresh because user settings and sources
-can change. The mode gets a separate evidence store. Workbench feed fields
+The mode gets a separate evidence store. Workbench feed fields
 still control UA catalog discovery, not native restore. To include restored
 archives in that catalog, select your actual global packages folder as a
 local feed. Use restore or build for the previous isolated behavior.
