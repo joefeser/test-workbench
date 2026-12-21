@@ -11,7 +11,16 @@ Use a local repository root. Pick children for one checkout per folder.
 Supply any scope exclusions, internal package prefixes and local feeds.
 A previous estate, JSON scans, SQLite databases and reports are unnecessary.
 Enter accepts defaults. A dash clears optional fields. Use short, private
-output storage outside every input, e.g. D:\UAResults. It will be created.
+output storage outside every input, e.g. C:\UAReports. It will be created.
+
+IF RESTORE WORKS IN YOUR CHECKOUT BUT THE COPY FAILS WITH NU1101
+Choose E, setting build, value native-build (or W, advanced, native-build).
+Approve network access for trusted projects only. Try Git local first.
+Native restore/build runs on copies with your user profile, environment,
+package cache and original checkout's NuGet configuration. No interactive
+login: authenticate normally first. Workbench feeds are for catalog
+discovery only in native modes. See Migration.md. Guide screenshots
+predate these options.
 
 IMPORTANT FOR REAL ESTATES
 Choose y for advanced inputs. If projects lack packages.lock.json, choose

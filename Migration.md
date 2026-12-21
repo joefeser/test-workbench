@@ -32,6 +32,24 @@
    E edits one setting and runs after confirmation. Worker count and
    output path changes do not invalidate evidence.
 
+## Native NuGet for trusted checkouts
+
+For NU1101 only on copies, select E, edit build to native-build or
+native-restore, or choose either in W advanced. Use Git local to compare
+the same working files. Allow network access each run (--online for CLI).
+These modes run project code with the operator environment and normal
+NuGet cache, including credential providers. Use trusted code only.
+The SDK looks up settings from the original checkout at the corresponding
+solution/project directory, even for fetched code. No config is copied.
+Authenticate first; interactive login is not available. The scanner
+remains isolated. Native restore/build logs retain only exit and error codes.
+
+Native modes re-run restore on refresh because user settings and sources
+can change. The mode gets a separate evidence store. Workbench feed fields
+still control UA catalog discovery, not native restore. To include restored
+archives in that catalog, select your actual global packages folder as a
+local feed. Use restore or build for the previous isolated behavior.
+
 ## Operations and recovery
 
 Each generated estate directory separates scan generations, compatibility
