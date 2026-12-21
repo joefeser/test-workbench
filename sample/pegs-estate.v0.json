@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "pegs.v0",
+  "pegs": [
+    {
+      "packageName": "Example.Widget",
+      "kind": "exact",
+      "version": "1.1.0",
+      "note": "Pin during validation"
+    },
+    {
+      "packageName": "Example.Export",
+      "kind": "exact",
+      "version": "1.0.0",
+      "note": "Hold current export format"
+    }
+  ]
+}

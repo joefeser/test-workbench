@@ -1,0 +1,40 @@
+UA ESTATE WORKBENCH     Private local planning     UA 4bb7d3f
+
+1  Extract the entire ZIP to a short local path such as C:\UA.
+   Open Guide.html for screenshots, example settings and first-run checks.
+   Use an approved .NET 10 runtime (Microsoft.NETCore.App 10.0.x on
+   PATH) and a modern browser. No SDK or server is needed.
+
+2  Windows    Double-click Start.cmd in the extracted folder.
+   macOS      Run sh Start.command in Terminal.
+   Either     dotnet EstateReport.dll
+
+3  Choose W. Only the local repository root is required.
+   Paste full local paths. Enter accepts defaults. Type - to clear an
+   optional value. For a folder containing repositories choose children.
+   Review exclusions and optional local sources before answering Y.
+   The report opens automatically. If blocked, open the printed HTML path.
+   A or R rescans saved live paths. W changes them. L does a quick scan
+   and replaces saved settings. C reads existing UA evidence. S runs
+   the included synthetic sample without replacing your settings.
+
+4  Verify Scope & scans, Repositories, Dependencies and Blockers first.
+   Phase 1 > Assignments > Review filters to candidate upgrades.
+   Verify filters to evidence work. Enter an assignee and export CSV.
+   Neither category grants permission to edit, publish or deploy.
+
+Use only locally authorized inputs and storage. The previous non-employer
+wording reflected development scope. There is no employer-data detector
+or technical prohibition. This private build has no enterprise approval
+or qualification. Follow your organization's software and data rules.
+No employer data was used in development. No telemetry, remote feeds,
+credential lookup, repository build, restore, installation or apply step
+is required by the workbench. Use trusted local folders and an approved
+offline browser. Keep CSV downloads, settings, reports and logs private.
+
+Settings on Windows   %LOCALAPPDATA%\ModernizationKit\EstateWorkbench
+Settings on macOS     ~/Library/Application Support/ModernizationKit/EstateWorkbench
+Rename paths.json there to reset. Each run writes a separate Report-* folder.
+Live mode reads isolated metadata copies. C can read original files for
+plan-only cross-checks. Never run the bundled UA engine directly for edits.
+Kit #75 remains held. Native Windows execution has not been verified.

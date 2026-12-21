@@ -1,0 +1,785 @@
+{
+  "schemaVersion": "repo-frameworks.v0",
+  "repos": [
+    {
+      "repo": "Repo000",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo001",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo002",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo003",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo004",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo005",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo006",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo007",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo008",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo009",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo010",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo011",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo012",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo013",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo014",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo015",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo016",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo017",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo018",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo019",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo020",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo021",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo022",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo023",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo024",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo025",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo026",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo027",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo028",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo029",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo030",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo031",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo032",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo033",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo034",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo035",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo036",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo037",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo038",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo039",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo040",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo041",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo042",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo043",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo044",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo045",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo046",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo047",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo048",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo049",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo050",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo051",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo052",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo053",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo054",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo055",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo056",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo057",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo058",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo059",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo060",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo061",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo062",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo063",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo064",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo065",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo066",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo067",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo068",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo069",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo070",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo071",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo072",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo073",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo074",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo075",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo076",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo077",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo078",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo079",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo080",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo081",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo082",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo083",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo084",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo085",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo086",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo087",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo088",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo089",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo090",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo091",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo092",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo093",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo094",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo095",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo096",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo097",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo098",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo099",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo100",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo101",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo102",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo103",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo104",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo105",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo106",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo107",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo108",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo109",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo110",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo111",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo112",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo113",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo114",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo115",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo116",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo117",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo118",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo119",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo120",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo121",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo122",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo123",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo124",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo125",
+      "tfms": [
+        "net8.0"
+      ]
+    },
+    {
+      "repo": "Repo126",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo127",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo128",
+      "tfms": [
+        "net10.0"
+      ]
+    },
+    {
+      "repo": "Repo129",
+      "tfms": [
+        "net10.0"
+      ]
+    }
+  ]
+}

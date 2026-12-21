@@ -1,0 +1,1565 @@
+{
+  "schemaVersion": "repo-structure.v0",
+  "repos": [
+    {
+      "repo": "Repo000",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo001",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo002",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo003",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo004",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo005",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo006",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo007",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo008",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo009",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo010",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo011",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo012",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo013",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo014",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo015",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo016",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo017",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo018",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo019",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo020",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo021",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo022",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo023",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo024",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo025",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo026",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo027",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo028",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo029",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo030",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo031",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo032",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo033",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo034",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo035",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo036",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo037",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo038",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo039",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo040",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo041",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo042",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo043",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo044",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo045",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo046",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo047",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo048",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo049",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo050",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo051",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo052",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo053",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo054",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo055",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo056",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo057",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo058",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo059",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo060",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo061",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo062",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo063",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo064",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo065",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo066",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo067",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo068",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo069",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo070",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo071",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo072",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo073",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo074",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo075",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo076",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo077",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo078",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo079",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo080",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo081",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo082",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo083",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo084",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo085",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo086",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo087",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo088",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo089",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo090",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo091",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo092",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo093",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo094",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo095",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo096",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo097",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo098",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo099",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo100",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo101",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo102",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo103",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo104",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo105",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo106",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo107",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo108",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo109",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo110",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo111",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo112",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo113",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo114",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo115",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo116",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo117",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo118",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo119",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo120",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo121",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo122",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo123",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo124",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo125",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net8.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo126",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo127",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo128",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Repo129",
+      "solutions": [],
+      "projects": [
+        {
+          "path": "App.csproj",
+          "tfms": [
+            "net10.0"
+          ]
+        }
+      ]
+    }
+  ]
+}

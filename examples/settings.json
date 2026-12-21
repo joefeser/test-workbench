@@ -1,0 +1,13 @@
+{
+  "mode": "live",
+  "layout": "children",
+  "repos": "D:\\Engineering\\Source Code",
+  "exclude": "Legacy.Archive;Retired.Tools",
+  "prefix": "Northwind.;Fabrikam.",
+  "estate": "D:\\Engineering\\UA Evidence",
+  "cache": "",
+  "feed": "D:\\Engineering\\NuGet\\packages;D:\\Engineering\\Offline Feed",
+  "master": "D:\\Engineering\\UA Evidence\\pegs-master.v0.json",
+  "local": "D:\\Engineering\\UA Evidence\\pegs-estate.v0.json",
+  "output": "D:\\Engineering\\Local Reports"
+}

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Example.Core" />
+    <PackageReference Include="Example.Widget" VersionOverride="1.0.0" />
+    <PackageReference Include="Example.Export" />
+    <PackageReference Include="Org.Repo094" />
+  </ItemGroup>
+</Project>

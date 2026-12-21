@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "estate-scope.v0",
+  "exclude": [
+    "Archive"
+  ]
+}

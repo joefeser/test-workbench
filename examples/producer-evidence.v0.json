@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "producer-evidence.v0",
+  "source": "fixture-declared",
+  "producers": [
+    {
+      "repo": "Northwind.Contracts",
+      "packageId": "Northwind.Contracts",
+      "producedVersion": "1.0.0",
+      "publicationStatus": "published"
+    },
+    {
+      "repo": "Northwind.Billing",
+      "packageId": "Northwind.Billing",
+      "producedVersion": "1.0.0",
+      "publicationStatus": "published"
+    }
+  ],
+  "externalPackages": [
+    {
+      "packageId": "Example.Core"
+    },
+    {
+      "packageId": "Example.Widget"
+    },
+    {
+      "packageId": "Example.Export"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "ownership.v0",
+  "selfTeamId": "platform",
+  "ownerships": [
+    {
+      "repo": "Northwind.Contracts",
+      "team": "platform"
+    },
+    {
+      "repo": "Northwind.Billing",
+      "team": "platform"
+    },
+    {
+      "repo": "Northwind.Portal",
+      "team": "platform"
+    },
+    {
+      "repo": "Warehouse.Sync",
+      "team": "platform"
+    },
+    {
+      "repo": "Platform.Shared",
+      "team": "platform"
+    }
+  ]
+}

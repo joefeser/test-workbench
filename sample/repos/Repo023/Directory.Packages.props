@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup><ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally></PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Example.Core" Version="1.0.0" />
+    <PackageVersion Include="Example.Widget" Version="1.0.0" />
+    <PackageVersion Include="Example.Export" Version="1.0.0" />
+    <PackageVersion Include="Org.Repo022" Version="1.0.0" />
+  </ItemGroup>
+</Project>

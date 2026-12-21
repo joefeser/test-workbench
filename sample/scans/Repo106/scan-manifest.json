@@ -1,0 +1,13 @@
+{
+  "repoName": "Repo106",
+  "commitSha": "835cd73d2b03a4a261e4e850d5f78ccf500d451f",
+  "scanId": "synthetic-Repo106",
+  "scannerVersion": "synthetic-fixture",
+  "targetFrameworks": [
+    "net10.0"
+  ],
+  "projects": [
+    "App.csproj"
+  ],
+  "knownGaps": []
+}

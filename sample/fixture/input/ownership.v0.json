@@ -1,0 +1,526 @@
+{
+  "schemaVersion": "ownership.v0",
+  "selfTeamId": "demo",
+  "ownerships": [
+    {
+      "repo": "Repo000",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo001",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo002",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo003",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo004",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo005",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo006",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo007",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo008",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo009",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo010",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo011",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo012",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo013",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo014",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo015",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo016",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo017",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo018",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo019",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo020",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo021",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo022",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo023",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo024",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo025",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo026",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo027",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo028",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo029",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo030",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo031",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo032",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo033",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo034",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo035",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo036",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo037",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo038",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo039",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo040",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo041",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo042",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo043",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo044",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo045",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo046",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo047",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo048",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo049",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo050",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo051",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo052",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo053",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo054",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo055",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo056",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo057",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo058",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo059",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo060",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo061",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo062",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo063",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo064",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo065",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo066",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo067",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo068",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo069",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo070",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo071",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo072",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo073",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo074",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo075",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo076",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo077",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo078",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo079",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo080",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo081",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo082",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo083",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo084",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo085",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo086",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo087",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo088",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo089",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo090",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo091",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo092",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo093",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo094",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo095",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo096",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo097",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo098",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo099",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo100",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo101",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo102",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo103",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo104",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo105",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo106",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo107",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo108",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo109",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo110",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo111",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo112",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo113",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo114",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo115",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo116",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo117",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo118",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo119",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo120",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo121",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo122",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo123",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo124",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo125",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo126",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo127",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo128",
+      "team": "demo"
+    },
+    {
+      "repo": "Repo129",
+      "team": "demo"
+    }
+  ]
+}

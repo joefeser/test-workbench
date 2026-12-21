@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Example.Core" Version="1.0.0" />
+    <PackageReference Include="Example.Widget" Version="1.0.0" />
+    <PackageReference Include="Example.Export" Version="1.0.0" />
+    <PackageReference Include="Org.Repo013" Version="1.0.0" />
+  </ItemGroup>
+</Project>
