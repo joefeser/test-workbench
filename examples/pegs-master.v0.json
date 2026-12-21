@@ -2,7 +2,7 @@
   "schemaVersion": "pegs.v0",
   "pegs": [
     {
-      "packageName": "Example.Widget",
+      "packageName": "External.Transport",
       "kind": "maxExclusive",
       "version": "9.0.0",
       "note": "Keep the example within supported majors"

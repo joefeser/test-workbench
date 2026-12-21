@@ -2,7 +2,7 @@
   "schemaVersion": "pegs.v0",
   "pegs": [
     {
-      "packageName": "Example.Widget",
+      "packageName": "External.Transport",
       "kind": "exact",
       "version": "1.1.0",
       "note": "Pin during validation"

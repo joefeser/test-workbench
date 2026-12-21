@@ -1,40 +1,38 @@
-UA ESTATE WORKBENCH     Private local planning     UA 4bb7d3f
+UA ESTATE WORKBENCH    Private planning    TraceMap CLI + UA 4bb7d3f
 
-1  Extract the entire ZIP to a short local path such as C:\UA.
-   Open Guide.html for screenshots, example settings and first-run checks.
-   Use an approved .NET 10 runtime (Microsoft.NETCore.App 10.0.x on
-   PATH) and a modern browser. No SDK or server is needed.
+Extract the whole ZIP to a short path such as C:\UA. Open Guide.html.
+You need Git for Windows, .NET SDK 10 and the SDKs/targeting packs
+your projects require. The runtime alone is insufficient. Prerequisites.cmd
+checks locally, then offers an optional online WinGet install. Only use
+that option with approval. On macOS run sh Start.command.
 
-2  Windows    Double-click Start.cmd in the extracted folder.
-   macOS      Run sh Start.command in Terminal.
-   Either     dotnet EstateReport.dll
+Double-click Start.cmd and choose W even if you have older saved paths.
+Use a local repository root. Pick children for one checkout per folder.
+Supply any scope exclusions, internal package prefixes and local feeds.
+A previous estate, JSON scans, SQLite databases and reports are unnecessary.
+Enter accepts defaults. A dash clears optional fields. Use short, private
+output storage outside every input, e.g. D:\UAResults. It will be created.
 
-3  Choose W. Only the local repository root is required.
-   Paste full local paths. Enter accepts defaults. Type - to clear an
-   optional value. For a folder containing repositories choose children.
-   Review exclusions and optional local sources before answering Y.
-   The report opens automatically. If blocked, open the printed HTML path.
-   A or R rescans saved live paths. W changes them. L does a quick scan
-   and replaces saved settings. C reads existing UA evidence. S runs
-   the included synthetic sample without replacing your settings.
+IMPORTANT FOR REAL ESTATES
+Choose y for advanced inputs. If projects lack packages.lock.json, choose
+restore to generate resolution evidence on isolated copies, or build to
+produce build outputs too. Supply trusted offline packages for all projects
+or explicitly enable a supported HTTPS source. Scan alone cannot create
+missing resolutions. Check the Resolved and Producers tabs and see whether
+the coverage and framework versions match your expectations. Verify means
+investigate, Review means validate a proposed upgrade. Neither authorizes
+a change. Check failed scans before using any order.
 
-4  Verify Scope & scans, Repositories, Dependencies and Blockers first.
-   Phase 1 > Assignments > Review filters to candidate upgrades.
-   Verify filters to evidence work. Enter an assignee and export CSV.
-   Neither category grants permission to edit, publish or deploy.
+Use trusted repositories only. Even analysis can evaluate MSBuild code.
+The workbench copies source files, skips links and runs tools on copies.
+A copy is not a security sandbox. Use an approved network-isolated host
+when network denial must be enforced. Git defaults to local. Optional
+updates obtain a new upstream snapshot, never pull into your checkout.
+Configured network access requires confirmation each run or --online.
+No package apply, publishing, source uploads or credential setup.
 
-Use only locally authorized inputs and storage. The previous non-employer
-wording reflected development scope. There is no employer-data detector
-or technical prohibition. This private build has no enterprise approval
-or qualification. Follow your organization's software and data rules.
-No employer data was used in development. No telemetry, remote feeds,
-credential lookup, repository build, restore, installation or apply step
-is required by the workbench. Use trusted local folders and an approved
-offline browser. Keep CSV downloads, settings, reports and logs private.
-
-Settings on Windows   %LOCALAPPDATA%\ModernizationKit\EstateWorkbench
-Settings on macOS     ~/Library/Application Support/ModernizationKit/EstateWorkbench
-Rename paths.json there to reset. Each run writes a separate Report-* folder.
-Live mode reads isolated metadata copies. C can read original files for
-plan-only cross-checks. Never run the bundled UA engine directly for edits.
-Kit #75 remains held. Native Windows execution has not been verified.
+A or R rescans changed inputs. F forces fresh live scans. Retain previous
+Report-* folders referenced by discovery.json. summary.json and
+inventory.json are the comparison files. Treat evidence, logs and exports
+as private source-derived material. Do not select Joe's prior baseline as
+the output directory. Kit #75 stays held. Native Windows execution pending.

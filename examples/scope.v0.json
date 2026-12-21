@@ -1,6 +1,1 @@
-{
-  "schemaVersion": "estate-scope.v0",
-  "exclude": [
-    "Retired.Tools"
-  ]
-}
+{"schemaVersion":"estate-scope.v0","exclude":["Legacy.Archive"]}

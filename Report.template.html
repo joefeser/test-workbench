@@ -58,9 +58,9 @@ const issues=tasks.filter(r=>['Investigate','Blocked','Verify'].includes(r[9])).
 const excluded=distinct(omitted.filter(r=>['Excluded','out-of-scope'].includes(r[1])).map(r=>r[0]));
 const skips=omitted.filter(r=>r[1]==='skipped').length;
 $('#stamp').textContent=data.time;
-$('#mode').textContent=data.sample?'Synthetic estate':data.live?'Live local metadata':data.refresh?'Reimported local scans':'Existing snapshot';
+$('#mode').textContent=data.sample?'Synthetic estate':data.live?'TraceMap · local analysis':data.refresh?'Reimported local scans':'Existing snapshot';
 $('#summary').textContent=reviewed.filter(r=>r[9]==='Review').length+' Phase 1 upgrade candidates for review · '+reviewed.filter(r=>r[9]==='Verify').length+' evidence checks · '+issues+' rows to investigate (includes checks). No upgrade approved.';
-if(data.live)$('#stamp').textContent='Metadata snapshot · '+data.time;
+if(data.live)$('#stamp').textContent=(data.summary.online?'Network enabled':'Offline')+' · '+data.summary.scanned+' scans · '+data.summary.cached+' cached · '+data.time;
 $('#policy').textContent=data.policy+' · Available versions reflect local cache evidence. Current means the declared pin. Internal prefixes are hints only. '+data.prefix;
 $('#digest').textContent='Graph SHA-256 '+data.digest;
 const alerts=[data.planError,data.catalogNote,missing?missing+(missing===1?' repository without a plan':' repositories without plans'):'',skips?skips+' skipped checkouts':'',unordered?unordered+' repositories blocked by cycles':''].filter(Boolean);
@@ -73,14 +73,14 @@ for(const [label,num,sub] of [
  const d=el('div');d.append(el('span',label),el('b',num),el('small',sub));$('#stats').append(d);
 }
 choices('#repo','All repositories',tasks.map(r=>r[1]));
-choices('#pkg','All packages',tasks.map(r=>r[3]));
+choices('#pkg','All packages',[...tasks.map(r=>r[3]),...data.resolved.map(r=>r[1]),...data.producers.map(r=>r[1])]);
 choices('#tfm','All frameworks',tasks.flatMap(r=>r[2].split('; ')));
 choices('#state','All queues',tasks.map(r=>r[9]));
 let phase=depth?'1':'',view='Assignments',csv=[],columns=[];
-const views=['Assignments','Inventory','Blockers','Repositories','Dependencies','Evidence gaps','Scope & scans'];
+const views=['Assignments','Inventory','Resolved','Producers','Blockers','Repositories','Dependencies','Evidence gaps','Scope & scans'];
 function switchView(v){
  view=v;$('#state').value='';
- if(['Evidence gaps','Scope & scans','Blockers'].includes(v))phase='';
+ if(['Evidence gaps','Scope & scans','Blockers','Resolved','Producers'].includes(v))phase='';
  resetFilters();render();
 }
 function resetFilters(){for(const id of ['search','repo','pkg','tfm','state'])$('#'+id).value='';}
@@ -92,7 +92,7 @@ function setButtons(parent,entries,active,click){
  }
 }
 setButtons('nav',[['','All phases',catalog.length],...sizes.map((n,i)=>[String(i+1),'Phase '+(i+1),n]),...(unordered?[['Blocked','Unordered',unordered]]:[])],phase,id=>{
- phase=id;if(id==='Blocked')view='Blockers';else if(!['Assignments','Inventory'].includes(view))view='Assignments';
+ phase=id;if(id==='Blocked')view='Blockers';else if(!['Assignments','Inventory','Resolved','Producers'].includes(view))view='Assignments';
  resetFilters();render();
 });
 setButtons('#tabs',views.map(v=>[v,v]),view,switchView);
@@ -109,6 +109,7 @@ function render(){
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.key===phase);
  for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',b.dataset.key===view);
  for(const id of ['repo','pkg','tfm'])$('#'+id).hidden=global;
+ if(view==='Producers')$('#tfm').hidden=true;
  $('#state').hidden=!inventory&&!assignment;
  $('#context').textContent=phase==='1'?'No observed upstream. Review = proposed upgrade. Verify = evidence only. Missing locks or producers can hide dependencies.':phase==='Blocked'?'Resolve the cycle before sequencing its downstream consumers.':phase?'Phase '+phase+' must wait for upstream publications. Refresh evidence before assigning any changes.':'All observed levels. A phase follows the deepest known producer. Unresolved producer identities can change this order.';
  let headers,rows;
@@ -118,7 +119,10 @@ function render(){
   rows=sliced.map(r=>[[r[1],'Phase '+r[0]+' / '+(r[2]||'TFM unknown')],[r[3],r[22]],r[4],r[5],r[6],[r[7],r[8]],r[9],
    [r[10]||r[19]||'No evidence',r[11]?'Requires '+r[11]:r[12]?'Used by '+r[12]:'']]);
  }else{
+  const within=r=>(!phase||catalog.some(c=>c[0]===phase&&c[1]===r[0]))&&(!$('#repo').value||$('#repo').value===r[0])&&(!$('#pkg').value||$('#pkg').value===r[1]);
   const tab={
+   'Resolved':[['Repository','Package','Resolved','Relation','Framework','Via','Evidence file','Provenance'],data.resolved.filter(r=>within(r)&&(!$('#tfm').value||r[4]===$('#tfm').value))],
+   'Producers':[['Repository','Package','Version','Evidence','Publication','Workflow'],data.producers.filter(within)],
    'Repositories':[['Phase','Repository','Framework','Requires','Consumers','Concerns','Plan','Revision'],catalog.filter(r=>keys.has(r[1]))],
    'Dependencies':[['Consumer','Producer','Package','Evidence'],edges.filter(r=>keys.has(r[0])&&(!$('#pkg').value||r[2]===$('#pkg').value))],
    'Evidence gaps':[['Kind','Subject','Detail'],gaps],

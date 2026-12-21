@@ -1,0 +1,601 @@
+{
+  "frameworkTargets": {
+    "net10.0": [
+      {
+        "packageName": "External.Transport",
+        "pinCounts": {
+          "1.0.0": 1
+        },
+        "repos": [
+          "River.Contracts"
+        ],
+        "potentialMax": "1.1.0",
+        "allowedMax": "1.1.0",
+        "pegged": true,
+        "peg": {
+          "kind": "exact",
+          "version": "1.1.0"
+        },
+        "status": "would-update",
+        "licenseShift": false,
+        "note": null
+      },
+      {
+        "packageName": "Pending.Vendor",
+        "pinCounts": {
+          "1.0.0": 1
+        },
+        "repos": [
+          "Warehouse.Sync"
+        ],
+        "potentialMax": "1.1.0",
+        "allowedMax": "1.1.0",
+        "pegged": false,
+        "peg": null,
+        "status": "would-update",
+        "licenseShift": false,
+        "note": null
+      },
+      {
+        "packageName": "River.Contracts",
+        "pinCounts": {
+          "1.0.0": 1
+        },
+        "repos": [
+          "River.Api"
+        ],
+        "potentialMax": "1.1.0",
+        "allowedMax": "1.1.0",
+        "pegged": false,
+        "peg": null,
+        "status": "would-update",
+        "licenseShift": false,
+        "note": null
+      }
+    ]
+  },
+  "schema": "estate-inventory.v1",
+  "repositories": [
+    {
+      "phase": "1",
+      "name": "River.Contracts",
+      "frameworks": "net10.0",
+      "requires": "",
+      "consumers": "River.Api",
+      "concerns": "",
+      "plan": "Yes",
+      "revision": "958be4edad5c181d36eb6daef73e2089918580c5",
+      "contentSha256": "db6a455fc0fff955c8002138de6a825ce0c80a1b97365d459ea6249852449142"
+    },
+    {
+      "phase": "1",
+      "name": "Warehouse.Sync",
+      "frameworks": "net10.0",
+      "requires": "",
+      "consumers": "",
+      "concerns": "Verify producer: Pending.Vendor",
+      "plan": "Yes",
+      "revision": "5ba32aff25762406795c5e858816f05779bb4bbd",
+      "contentSha256": "57e06a74a5c20e8b70ac0a3ea5b102c1023b9c47b949711a8b48b532a8b6b461"
+    },
+    {
+      "phase": "2",
+      "name": "River.Api",
+      "frameworks": "net10.0",
+      "requires": "River.Contracts",
+      "consumers": "",
+      "concerns": "",
+      "plan": "Yes",
+      "revision": "b098aa89d6fce089a9c4a04a35a2b130f70a1bb0",
+      "contentSha256": "40114aa61730058b4d5f7deffbeea4af7abfaf869b38892351b2c38f853dfb02"
+    }
+  ],
+  "packages": [
+    {
+      "packageId": "External.Core",
+      "boundary": "external",
+      "producers": []
+    },
+    {
+      "packageId": "External.Transport",
+      "boundary": "external",
+      "producers": []
+    },
+    {
+      "packageId": "Pending.Vendor",
+      "boundary": "unknown",
+      "producers": []
+    },
+    {
+      "packageId": "River.Api",
+      "boundary": "internal",
+      "producers": [
+        {
+          "repo": "River.Api",
+          "provenance": "project-declared",
+          "provenances": [
+            "project-declared"
+          ],
+          "producedVersion": "1.0.0",
+          "publicationStatus": "unknown",
+          "projectPaths": [
+            "River.Api.csproj"
+          ],
+          "workflowPaths": [],
+          "identityProvenance": [
+            "declared"
+          ],
+          "claimSources": [
+            "build-file"
+          ],
+          "claims": [
+            {
+              "claimProvenance": "project-declared",
+              "version": "1.0.0",
+              "extractorVersion": "project-file/0.4.2",
+              "projectPath": "River.Api.csproj",
+              "packageIdProvenance": "declared",
+              "packDependencyEvidence": {
+                "status": "evidenced-empty",
+                "unresolvedCount": 0,
+                "omittedCount": 0
+              }
+            }
+          ],
+          "packDependencyEvidence": {
+            "status": "evidenced-empty",
+            "unresolvedCount": 0,
+            "omittedCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "packageId": "River.Contracts",
+      "boundary": "internal",
+      "producers": [
+        {
+          "repo": "River.Contracts",
+          "provenance": "project-declared",
+          "provenances": [
+            "project-declared"
+          ],
+          "producedVersion": "1.0.0",
+          "publicationStatus": "unknown",
+          "projectPaths": [
+            "River.Contracts.csproj"
+          ],
+          "workflowPaths": [],
+          "identityProvenance": [
+            "declared"
+          ],
+          "claimSources": [
+            "build-file"
+          ],
+          "claims": [
+            {
+              "claimProvenance": "project-declared",
+              "version": "1.0.0",
+              "extractorVersion": "project-file/0.4.2",
+              "projectPath": "River.Contracts.csproj",
+              "packageIdProvenance": "declared",
+              "packDependencyEvidence": {
+                "status": "evidenced-empty",
+                "unresolvedCount": 0,
+                "omittedCount": 0
+              }
+            }
+          ],
+          "packDependencyEvidence": {
+            "status": "evidenced-empty",
+            "unresolvedCount": 0,
+            "omittedCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "packageId": "Warehouse.Client",
+      "boundary": "internal",
+      "producers": [
+        {
+          "repo": "Warehouse.Sync",
+          "provenance": "ci-defined",
+          "provenances": [
+            "ci-defined"
+          ],
+          "producedVersion": "2.0.0",
+          "publicationStatus": "unknown",
+          "projectPaths": [
+            "Warehouse.Sync.csproj"
+          ],
+          "workflowPaths": [
+            ".github/workflows/pack.yml"
+          ],
+          "identityProvenance": [],
+          "claimSources": [],
+          "claims": [
+            {
+              "claimProvenance": "ci-defined",
+              "version": "2.0.0",
+              "extractorVersion": "ci-workflow/0.4.10",
+              "projectPath": "Warehouse.Sync.csproj",
+              "workflowPath": ".github/workflows/pack.yml",
+              "packDependencyEvidence": {
+                "status": "unknown",
+                "unresolvedCount": 0,
+                "omittedCount": 0
+              }
+            }
+          ],
+          "packDependencyEvidence": {
+            "status": "unknown",
+            "unresolvedCount": 0,
+            "omittedCount": 0
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "from": {
+        "repo": "River.Api"
+      },
+      "to": {
+        "packageId": "River.Contracts"
+      },
+      "relation": "proven-direct",
+      "evidence": {
+        "kind": "lockfile",
+        "lockfile": "packages.lock.json"
+      },
+      "version": "1.0.0",
+      "dependencyRelation": "direct",
+      "tfm": "net10.0"
+    },
+    {
+      "from": {
+        "repo": "River.Api",
+        "projectPath": "River.Api.csproj"
+      },
+      "to": {
+        "packageId": "River.Contracts"
+      },
+      "relation": "declared",
+      "evidence": {
+        "kind": "package-reference",
+        "path": "River.Api.csproj",
+        "line": 4,
+        "commitSha": "b098aa89d6fce089a9c4a04a35a2b130f70a1bb0"
+      },
+      "declaredConstraint": "1.0.0",
+      "constraintSource": "Project"
+    },
+    {
+      "from": {
+        "repo": "River.Contracts"
+      },
+      "to": {
+        "packageId": "External.Core"
+      },
+      "relation": "proven-transitive",
+      "evidence": {
+        "kind": "lockfile",
+        "lockfile": "packages.lock.json"
+      },
+      "version": "1.0.0",
+      "dependencyRelation": "transitive",
+      "via": "External.Transport",
+      "tfm": "net10.0"
+    },
+    {
+      "from": {
+        "repo": "River.Contracts"
+      },
+      "to": {
+        "packageId": "External.Transport"
+      },
+      "relation": "proven-direct",
+      "evidence": {
+        "kind": "lockfile",
+        "lockfile": "packages.lock.json"
+      },
+      "version": "1.0.0",
+      "dependencyRelation": "direct",
+      "dependencyNames": [
+        "External.Core"
+      ],
+      "tfm": "net10.0"
+    },
+    {
+      "from": {
+        "repo": "River.Contracts",
+        "projectPath": "River.Contracts.csproj"
+      },
+      "to": {
+        "packageId": "External.Transport"
+      },
+      "relation": "declared",
+      "evidence": {
+        "kind": "package-reference",
+        "path": "River.Contracts.csproj",
+        "line": 4,
+        "commitSha": "958be4edad5c181d36eb6daef73e2089918580c5"
+      },
+      "declaredConstraint": "1.0.0",
+      "constraintSource": "Project"
+    },
+    {
+      "from": {
+        "repo": "Warehouse.Sync"
+      },
+      "to": {
+        "packageId": "Pending.Vendor"
+      },
+      "relation": "proven-direct",
+      "evidence": {
+        "kind": "lockfile",
+        "lockfile": "packages.lock.json"
+      },
+      "version": "1.0.0",
+      "dependencyRelation": "direct",
+      "tfm": "net10.0"
+    },
+    {
+      "from": {
+        "repo": "Warehouse.Sync",
+        "projectPath": "Warehouse.Sync.csproj"
+      },
+      "to": {
+        "packageId": "Pending.Vendor"
+      },
+      "relation": "declared",
+      "evidence": {
+        "kind": "package-reference",
+        "path": "Warehouse.Sync.csproj",
+        "line": 4,
+        "commitSha": "5ba32aff25762406795c5e858816f05779bb4bbd"
+      },
+      "declaredConstraint": "1.0.0",
+      "constraintSource": "Project"
+    }
+  ],
+  "resolutions": [
+    {
+      "repo": "River.Api",
+      "rows": [
+        {
+          "packageId": "River.Contracts",
+          "type": "direct",
+          "version": "1.0.0",
+          "lockfile": "packages.lock.json",
+          "tfm": "net10.0",
+          "dependencyCount": 0
+        }
+      ]
+    },
+    {
+      "repo": "River.Contracts",
+      "rows": [
+        {
+          "packageId": "External.Core",
+          "type": "transitive",
+          "version": "1.0.0",
+          "via": "External.Transport",
+          "lockfile": "packages.lock.json",
+          "tfm": "net10.0",
+          "dependencyCount": 0
+        },
+        {
+          "packageId": "External.Transport",
+          "type": "direct",
+          "version": "1.0.0",
+          "names": "External.Core",
+          "lockfile": "packages.lock.json",
+          "tfm": "net10.0",
+          "dependencyCount": 1
+        }
+      ]
+    },
+    {
+      "repo": "Warehouse.Sync",
+      "rows": [
+        {
+          "packageId": "Pending.Vendor",
+          "type": "direct",
+          "version": "1.0.0",
+          "lockfile": "packages.lock.json",
+          "tfm": "net10.0",
+          "dependencyCount": 0
+        }
+      ]
+    }
+  ],
+  "declarations": [
+    {
+      "repo": "River.Api",
+      "packageId": "River.Contracts",
+      "declaredConstraint": "1.0.0",
+      "format": "packagereference",
+      "constraintSource": "Project",
+      "line": 4,
+      "projects": [
+        "River.Api.csproj"
+      ],
+      "commitSha": "b098aa89d6fce089a9c4a04a35a2b130f70a1bb0",
+      "path": "River.Api.csproj",
+      "eligibility": "corroborated"
+    },
+    {
+      "repo": "River.Contracts",
+      "packageId": "External.Transport",
+      "declaredConstraint": "1.0.0",
+      "format": "packagereference",
+      "constraintSource": "Project",
+      "line": 4,
+      "projects": [
+        "River.Contracts.csproj"
+      ],
+      "commitSha": "958be4edad5c181d36eb6daef73e2089918580c5",
+      "path": "River.Contracts.csproj",
+      "eligibility": "corroborated"
+    },
+    {
+      "repo": "Warehouse.Sync",
+      "packageId": "Pending.Vendor",
+      "declaredConstraint": "1.0.0",
+      "format": "packagereference",
+      "constraintSource": "Project",
+      "line": 4,
+      "projects": [
+        "Warehouse.Sync.csproj"
+      ],
+      "commitSha": "5ba32aff25762406795c5e858816f05779bb4bbd",
+      "path": "Warehouse.Sync.csproj",
+      "eligibility": "corroborated"
+    }
+  ],
+  "targets": [
+    {
+      "Phase": "1",
+      "Repository": "River.Contracts",
+      "Framework": "net10.0",
+      "Package": "External.Transport",
+      "Current pin": "1.0.0",
+      "Available": "1.1.0",
+      "Permitted": "1.1.0",
+      "Source": "Project",
+      "Location": "River.Contracts.csproj:4",
+      "Queue": "Review",
+      "Reason": "Master maxExclusive 2.0.0 Synthetic validation limit; Estate exact 1.1.0 Synthetic validation limit",
+      "Requires": "",
+      "Consumers": "River.Api",
+      "Assignment": "Review only. Verify revision, Include, policy, availability and tests before requesting approval.",
+      "Assignee": "",
+      "Outcome": "",
+      "Published version": "",
+      "Evidence revision": "958be4edad5c181d36eb6daef73e2089918580c5",
+      "UA status": "would-update",
+      "Scope": "Synthetic review only",
+      "Evidence gaps": "",
+      "Package boundary": "Declared external"
+    },
+    {
+      "Phase": "1",
+      "Repository": "Warehouse.Sync",
+      "Framework": "net10.0",
+      "Package": "Pending.Vendor",
+      "Current pin": "1.0.0",
+      "Available": "1.1.0",
+      "Permitted": "",
+      "Source": "Project",
+      "Location": "Warehouse.Sync.csproj:4",
+      "Queue": "Verify",
+      "Reason": "Verify producer: Pending.Vendor",
+      "Requires": "",
+      "Consumers": "",
+      "Assignment": "Evidence only. Confirm owner, effective membership, restore evidence and approved target. No change authorized.",
+      "Assignee": "",
+      "Outcome": "",
+      "Published version": "",
+      "Evidence revision": "5ba32aff25762406795c5e858816f05779bb4bbd",
+      "UA status": "would-update",
+      "Scope": "Synthetic review only",
+      "Evidence gaps": "pack-dependency-unevidenced",
+      "Package boundary": "Unknown"
+    },
+    {
+      "Phase": "2",
+      "Repository": "River.Api",
+      "Framework": "net10.0",
+      "Package": "River.Contracts",
+      "Current pin": "1.0.0",
+      "Available": "1.1.0",
+      "Permitted": "1.1.0",
+      "Source": "Project",
+      "Location": "River.Api.csproj:4",
+      "Queue": "Wait",
+      "Reason": "",
+      "Requires": "River.Contracts",
+      "Consumers": "",
+      "Assignment": "Wait for producer publication, then refresh and reassess. No edit authorized.",
+      "Assignee": "",
+      "Outcome": "",
+      "Published version": "",
+      "Evidence revision": "b098aa89d6fce089a9c4a04a35a2b130f70a1bb0",
+      "UA status": "would-update",
+      "Scope": "Synthetic review only",
+      "Evidence gaps": "",
+      "Package boundary": "Internal producer"
+    }
+  ],
+  "phase1": [
+    {
+      "Phase": "1",
+      "Repository": "River.Contracts",
+      "Framework": "net10.0",
+      "Package": "External.Transport",
+      "Current pin": "1.0.0",
+      "Available": "1.1.0",
+      "Permitted": "1.1.0",
+      "Source": "Project",
+      "Location": "River.Contracts.csproj:4",
+      "Queue": "Review",
+      "Reason": "Master maxExclusive 2.0.0 Synthetic validation limit; Estate exact 1.1.0 Synthetic validation limit",
+      "Requires": "",
+      "Consumers": "River.Api",
+      "Assignment": "Review only. Verify revision, Include, policy, availability and tests before requesting approval.",
+      "Assignee": "",
+      "Outcome": "",
+      "Published version": "",
+      "Evidence revision": "958be4edad5c181d36eb6daef73e2089918580c5",
+      "UA status": "would-update",
+      "Scope": "Synthetic review only",
+      "Evidence gaps": "",
+      "Package boundary": "Declared external"
+    },
+    {
+      "Phase": "1",
+      "Repository": "Warehouse.Sync",
+      "Framework": "net10.0",
+      "Package": "Pending.Vendor",
+      "Current pin": "1.0.0",
+      "Available": "1.1.0",
+      "Permitted": "",
+      "Source": "Project",
+      "Location": "Warehouse.Sync.csproj:4",
+      "Queue": "Verify",
+      "Reason": "Verify producer: Pending.Vendor",
+      "Requires": "",
+      "Consumers": "",
+      "Assignment": "Evidence only. Confirm owner, effective membership, restore evidence and approved target. No change authorized.",
+      "Assignee": "",
+      "Outcome": "",
+      "Published version": "",
+      "Evidence revision": "5ba32aff25762406795c5e858816f05779bb4bbd",
+      "UA status": "would-update",
+      "Scope": "Synthetic review only",
+      "Evidence gaps": "pack-dependency-unevidenced",
+      "Package boundary": "Unknown"
+    }
+  ],
+  "unknowns": [
+    {
+      "kind": "producer-unknown",
+      "subject": "Pending.Vendor",
+      "detail": "consumed or referenced, produced nowhere and declared nowhere in the evidence - no producer is known and none is inferred"
+    },
+    {
+      "kind": "pack-dependency-unevidenced",
+      "subject": "Warehouse.Sync/Warehouse.Client",
+      "detail": "no claim names a producing project with pack-dependency evidence - the dependency of this package on its siblings is unknown, not none"
+    }
+  ],
+  "exclusions": [
+    "Legacy.Archive"
+  ],
+  "failures": [],
+  "planError": "",
+  "catalogNote": ""
+}

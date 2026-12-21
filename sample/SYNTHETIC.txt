@@ -1,1 +1,1 @@
-Independent synthetic data. No source tree was scanned.
+Synthetic inputs. Producer identities are explicit sidecar declarations.

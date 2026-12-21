@@ -1,0 +1,1 @@
+{"schemaVersion":"ci-hints.v1","packWorkflows":[{"uses":"example/build/.github/workflows/pack.yml","configuration":"Release"}]}
