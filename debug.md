@@ -79,6 +79,15 @@ Import-Csv .\PackageOrigins.csv |
     Sort-Object Count -Descending |
     Select-Object Count, Name
 
+!
 
+Import-Csv .\Coverage.csv |
+    Where-Object Status -eq 'skipped' |
+    Format-List Repository, Reason
+
+Import-Csv .\OpenGaps.csv |
+    Group-Object Kind |
+    Sort-Object Count -Descending |
+    Select-Object Count, Name
 
 ```
