@@ -44,4 +44,9 @@ Import-Csv .\PackageReview.csv |
 
 
 
+Import-Csv .\PackageOrigins.csv |
+    Group-Object { $_.'Workbench evidence' -replace ': .*$', '' } |
+    Sort-Object Count -Descending |
+    Select-Object Count, Name
+
 ```
