@@ -1,5 +1,17 @@
 UA ESTATE WORKBENCH    Private planning    TraceMap CLI + UA 7c1f181
 
+Workflow recovery: launch the same profile. Check the Settings and Workflow
+hints lines above the menu. The default is <estate>/ci-hints.v1.json.
+E -> ciHints accepts an absolute file path; - returns to the estate default.
+The profile JSON is authoritative. Report copies are snapshots, not inputs.
+R reads the rules and reports entry and unique workflow counts. P/K do not.
+Check the list before running: each workflow asserts pack intent for all
+eligible projects across all refs, not proof of publication. Do not include
+deployment-only workflows. H and J are additive to the file.
+The corrected scanner handles matched checkouts and projects with a local
+IsTestProject flag. The original scanners remain for unaffected inputs.
+An explicit IsPackable=true can still identify an intentionally packed test.
+
 Start.cmd: existing full scanner. Use K to reclassify saved evidence.
 Package-Evidence.cmd: optional trial using TraceMap 8d8ef4c26. First run:
 choose R to populate a separate package-evidence store. This uses your saved
@@ -8,6 +20,14 @@ Existing scan-local pack hints and accumulated ownership are not copied.
 Review producer and ownership differences before comparing plans.
 NotRun in this profile means source analysis was not requested; it does
 not certify a successful build. Use ScanCoverage.csv to inspect gaps.
+
+H confirms a reusable pack workflow for a single checkout. J replaces the
+estate-wide rule for this profile and starts an incremental refresh. Use J
+only when all callers pack all eligible projects. Enter the workflow uses
+path (owner/repo/.github/workflows/file.yml); any @ref is stripped and the
+rule covers all refs. Enter - to remove it. Existing H rules are separate.
+Matching calls establish pack intent, not publication. Check Producers.csv.
+K cannot discover workflow changes; R refreshes the saved rule.
 
 For an existing estate, launch the same profile and choose K. No repository
 rescan is required. Open PackageSummary.csv, then PackageOrigins.csv for the
