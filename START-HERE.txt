@@ -10,6 +10,12 @@ from receipts and saved inputs. No Git, restore, build or remote probe.
 K updates the catalog and plan from retained scans. Approve a configured
 remote catalog only if sending package IDs there is permitted.
 R checks for changes and reuses unchanged scans. T forces one checkout.
+H rescans one checkout with a confirmed reusable NuGet pack workflow.
+Enter the exact folder name, then the workflow job's uses value, e.g.
+example/shared/.github/workflows/pack.yml@main (all refs match).
+Only use this for a workflow you know packs the library. No remote workflow
+is downloaded. The hint stays with that checkout's scan receipt. H with -
+clears it. Check Producers, Links.csv and Levels.csv; packing is not publication.
 After R exits, see timings.json in the new report folder for aggregate
 milliseconds and cache decisions. Worker times overlap; do not sum them.
 UA.log includes the breakdown. Keep it and discovery.json local: they
