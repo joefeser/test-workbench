@@ -9,6 +9,17 @@ Review producer and ownership differences before comparing plans.
 NotRun in this profile means source analysis was not requested; it does
 not certify a successful build. Use ScanCoverage.csv to inspect gaps.
 
+For an existing estate, launch the same profile and choose K. No repository
+rescan is required. Open PackageSummary.csv, then PackageOrigins.csv for the
+evidence behind package classifications. P only reopens the saved snapshot.
+External (NuGet.org cache) is a planning inference from a trusted local NuGet
+cache, not independent publisher authentication or permission to upgrade.
+Every observed and calculated version must have matching public source
+metadata, identity and archive hashes. Internal prefixes and producer claims
+prevent inference. Private mirrors and flat archives alone are not public
+source evidence. Use E / external only for independently confirmed IDs.
+K rechecks the evidence; it does not add inferred IDs to your settings.
+
 Extract the whole ZIP to a short path such as C:\UA. Read Migration.md first
 if you have a UA-Incremental installation. Leave running jobs alone.
 Windows defaults on C: are C:\UAData, C:\UAData\Settings and C:\UAReports.
