@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upgrade Authority | Cached evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183245;background:#f4f7f8;font:14px/1.45 system-ui,sans-serif}
+header{background:#10293e;color:white;padding:14px 3%;display:flex;gap:24px;flex-wrap:wrap}
+header a{color:#abeee0}main{margin:20px auto;width:94%;max-width:1650px}h1{margin:0;font-size:24px}
+p{margin:6px 0 16px;color:#405569}#warning:not(:empty){background:#ffecc4;padding:10px;border-left:4px solid #b57417}
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:1px;background:#d5dfe5;border:1px solid #d5dfe5}
+#metrics div{background:white;padding:10px 15px}strong{display:block;font-size:21px}
+nav,.tools,footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}button,input,select,.tools a{
+ font:inherit;border:1px solid #b4c5cf;background:white;color:#183245;border-radius:4px;padding:7px 10px;max-width:100%}
+button,select{cursor:pointer}button[aria-pressed=true]{background:#00675e;color:white;border-color:#00675e}
+button:hover:not(:disabled){border-color:#00806e}button:disabled{opacity:.5;cursor:auto}input{flex:1;min-width:min(260px,100%)}
+.tools a{background:#005e55;color:white;text-decoration:none}.grid{max-height:56vh;overflow:auto;border:1px solid #d2dde3}
+table{border-collapse:separate;border-spacing:0;background:white;width:100%;text-align:left;font-size:13px}
+th,td{padding:9px 12px;border-bottom:1px solid #dee7ea;min-width:130px;overflow-wrap:anywhere;vertical-align:top}
+th{position:sticky;top:0;background:#e5edf1;white-space:nowrap}tbody tr:hover{background:#edf8f6}
+summary{cursor:pointer;color:#00675e}footer{justify-content:flex-end}footer span{margin-right:auto}
+</style></head><body><header><b>Modernization Kit / Upgrade Authority</b><span id="date"></span>
+<a href="Report.html">Baseline report</a><a href="ReviewCounts.txt">Counts only</a></header>
+<main><h1>Cached project evidence</h1><p>Static project links and solution entries do not establish package contents or publication. Baseline phases and upgrade decisions are unchanged.</p>
+<p id="warning"></p><section id="metrics"></section><nav aria-label="Evidence views"></nav>
+<div class="tools"><input type="search" placeholder="Search repository, package or file" aria-label="Search">
+<select aria-label="Category"></select><button id="reset">Reset</button><a id="download" download>Full CSV</a></div>
+<div class="grid"><table><thead></thead><tbody></tbody></table></div>
+<footer><span aria-live="polite"></span><button id="prev">Previous</button><button id="next">Next</button></footer>
+</main><script>
+const {totals,problem,at,tables}=/*DATA*/;
+const $=q=>document.querySelector(q);
+function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+$('#date').textContent='Snapshot '+at;
+$('#warning').textContent=problem+(totals.Exceptions?'Review exceptions: '+totals.Exceptions:'');
+for(const name of ['Baseline repositories','Verified caches','Observed phases','Open gaps (baseline)','Projects','Unlisted projects','Identical sibling files'])
+ add(add($('#metrics'),'div',name),'strong',totals[name]);
+const views={GapReview:['Open gaps',0],ProjectLinks:['Project links',6],Membership:['Solution membership',3],Hygiene:['Project hygiene',5],Exceptions:['Exceptions',2]};
+let current,page;
+function display(){
+ const {fields,rows}=tables[current],index=views[current][1],q=$('input').value.trim().toLowerCase(),filter=$('select').value;
+ const matches=rows.filter(r=>(!filter||r[index]===filter)&&(!q||r.some(v=>v.toLowerCase().includes(q))));
+ const start=page*100;
+ $('tbody').replaceChildren();
+ for(const row of matches.slice(start,start+100)){
+  const tr=add($('tbody'),'tr','');
+  for(const v of row){
+   const td=add(tr,'td',v.length>180?'':v);
+   if(v.length>180){const d=add(td,'details','');add(d,'summary',v.slice(0,85)+'...');add(d,'div',v)}
+  }
+ }
+ $('footer span').textContent=matches.length?(start+1)+' to '+Math.min(start+100,matches.length)+' of '+matches.length:'No matches';
+ $('#prev').disabled=!page;$('#next').disabled=start+100>=matches.length;$('.grid').scrollTop=0;
+}
+function openTab(name){
+ current=name;page=0;
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.name===name);
+ const {fields,rows}=tables[name];
+ $('thead').replaceChildren();const tr=add($('thead'),'tr','');for(const f of fields)add(tr,'th',f);
+ $('select').replaceChildren();add($('select'),'option','All categories').value='';
+ const counts=new Map();for(const r of rows){let k=r[views[name][1]];counts.set(k,(counts.get(k)||0)+1)}
+ for(const [k,n] of [...counts].sort((a,b)=>b[1]-a[1]))add($('select'),'option',k+' ('+n+')').value=k;
+ $('#download').href=name+'.csv';display();
+}
+for(const [key,[title]] of Object.entries(views)){
+ const b=add($('nav'),'button',title+' ('+tables[key].rows.length+')');b.dataset.name=key;b.onclick=()=>openTab(key)
+}
+$('#prev').onclick=()=>{page--;display()};$('#next').onclick=()=>{page++;display()};
+$('input').oninput=$('select').onchange=()=>{page=0;display()};
+$('#reset').onclick=()=>{$('input').value='';openTab(current)};
+openTab('GapReview');
+</script></body></html>
