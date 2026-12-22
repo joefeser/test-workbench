@@ -62,6 +62,7 @@ td.reason details small{margin-top:6px}
 const data=/*DATA*/;
 const $=s=>document.querySelector(s);
 const {tasks,catalog,edges,gaps,omitted,depth}=data;
+const review=new Map(tasks.map((r,i)=>[r,data.reviewRows[i]]));
 function el(tag,text,cls){
  const n=document.createElement(tag);
  if(text!=null)n.textContent=text;
@@ -100,7 +101,7 @@ for(const [text,state] of [[total('Review')+' Phase 1 upgrade candidates','Revie
 }
 $('#summary').append('No upgrade approved.');
 if(data.live)$('#stamp').textContent=(data.summary.online?'Network enabled':'Offline')+' · '+data.summary.scanned+' scans · '+data.summary.cached+' cached · '+data.time;
-$('#policy').textContent=data.policy+' · Permitted reflects compatibility and supplied policies only, not approval. Available versions reflect catalog evidence. Current means the declared pin. Internal prefixes are hints only. '+data.prefix;
+$('#policy').textContent=data.policy+' · Calculated reflects compatibility and supplied policies only, not approval. Available versions reflect catalog evidence. Current means the declared pin. Internal prefixes are hints only. '+data.prefix;
 $('#digest').textContent='Graph SHA-256 '+data.digest;
 const alerts=[data.summary?.target?'Only '+data.summary.target+' refreshed. Other snapshots have unchecked freshness':'',data.summary?.absent?'Absent assignments: '+data.summary.absent:'',data.planError,data.catalogNote,missing?missing+(missing===1?' repository without a plan':' repositories without plans'):'',skips?'Skipped checkouts: '+skips:'',unordered?unordered+' repositories with uncertain ordering or cycles':''].filter(Boolean);
 const missingProducers=catalog.filter(r=>r[5]?.includes('Producer not found')).length;
@@ -147,7 +148,7 @@ function shortcut(name,filter=''){
 }
 function switchView(name,level,filter='',queue=''){
  view=name;
- phase=level??(views[name].global||['Resolved','Producers','Blockers','Warnings'].includes(name)?'':phase);
+ phase=level??(views[name].global||['Inventory','Resolved','Producers','Blockers','Warnings'].includes(name)?'':phase);
  resetFilters();scope=filter;
  const v=views[view];
  // Build select lists on first entry only. Large resolved rows are untouched until requested.
@@ -215,7 +216,7 @@ function render(){
   if(repo&&r[v.repo]!==repo||state&&r[9]!==state)return false;
   if(pkg&&(v.rows===catalog?!packagesByRepo.get(r[1])?.has(pkg):r[v.pkg]!==pkg))return false;
   if(tfm&&!(frameworks(v,r)||'').split('; ').includes(tfm))return false;
-  return !needle||r.join(' ').toLowerCase().includes(needle);
+  return !needle||(v.rows===tasks?review.get(r):r).join(' ').toLowerCase().includes(needle);
  });
  showPage(0);
 }
@@ -228,10 +229,14 @@ function showPage(index){
  $('#last').disabled=$('#next').disabled=page+1>=pages;
  $('#page').textContent='Page '+(pages?page+1:0)+' of '+pages;
  const v=views[view],queue=v.rows===tasks,assignment=view==='Assignments';
- const headers=v.headers||['Repository','Package','Current','Available','Permitted','Source / site','Queue','Policy & evidence'];
+ const headers=v.headers||['Repository','Package','Current','Available','Calculated','Source / site','Queue','Checks'];
  const chunk=csv.slice(start,end);
- const rows=queue?chunk.map(r=>[[r[1],'Phase '+r[0]+' / '+(r[2]||'TFM unknown')],[r[3],r[22]],r[4],r[5],r[6],[r[7],r[8]],r[9],
-   [r[10]||r[19]||'No evidence',r[11]&&'Requires '+r[11],r[12]&&'Used by '+r[12]]]):chunk;
+ const rows=queue?chunk.map(r=>{
+   const info=review.get(r);
+   const checks=[info[7],info[8],Number(info[9])?info[9]+' repository producer checks':''].filter(Boolean);
+   return [[r[1].split('/').pop(),'Phase '+r[0]],[r[3],r[22]],r[4],r[5],info[4],[r[7],r[8]],r[9],
+     [checks.join('; ')||r[19]||'No evidence','UA: '+r[19],r[1],r[2],r[21],r[13]]];
+ }):chunk;
  const tr=el('tr');headers.forEach(h=>tr.append(el('th',h)));$('thead').replaceChildren(tr);
  const body=document.createDocumentFragment();
  for(const row of rows){
@@ -269,11 +274,12 @@ function quote(value){
 }
 $('#export').onclick=()=>{
  const rows=csv.map(row=>{
+  if(view==='Inventory')return review.get(row);
   if(view!=='Assignments')return row;
   const copy=row.slice();copy[14]=$('#owner').value.trim();
   return copy;
  });
- const content=[columns,...rows].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
+ const content=[view==='Inventory'?data.reviewFields:columns,...rows].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
  const a=el('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',content],{type:'text/csv;charset=utf-8'}));
  a.download=(phase?'Phase'+phase:'Estate')+'-'+view.replace(/[^a-z]/gi,'')+'.csv';
  a.click();$('#hint').textContent='Download requested · '+rows.length+' rows · '+a.download;setTimeout(()=>URL.revokeObjectURL(a.href),30000);
