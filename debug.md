@@ -1,3 +1,5 @@
+
+```
 $r = Import-Csv .\Levels.csv
 $r | Where-Object Phase -eq 'Blocked' |
 ForEach-Object { $_.Concerns -split '; ' } |
@@ -21,3 +23,25 @@ Select-Object Count, Name
     Where-Object status -eq 'skipped' |
     Group-Object reason |
     Select-Object Count, Name
+
+
+
+
+Import-Csv .\PackageReview.csv |
+Where-Object Package -eq 'NodaTime' |
+Group-Object Queue, Calculated, 'UA status' |
+Select-Object Count, Name
+
+
+
+
+
+Import-Csv .\PackageReview.csv |
+    Where-Object { $_.Package -eq 'NodaTime' -and $_.'UA status' -eq 'would-update' } |
+    Group-Object 'Repository checks', 'Package reason' |
+    Select-Object Count, Name |
+    Format-List
+
+
+
+```
