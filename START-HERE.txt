@@ -12,13 +12,21 @@ not certify a successful build. Use ScanCoverage.csv to inspect gaps.
 For an existing estate, launch the same profile and choose K. No repository
 rescan is required. Open PackageSummary.csv, then PackageOrigins.csv for the
 evidence behind package classifications. P only reopens the saved snapshot.
-External (NuGet.org cache) is a planning inference from a trusted local NuGet
-cache, not independent publisher authentication or permission to upgrade.
-Every observed and calculated version must have matching public source
-metadata, identity and archive hashes. Internal prefixes and producer claims
-prevent inference. Private mirrors and flat archives alone are not public
-source evidence. Use E / external only for independently confirmed IDs.
-K rechecks the evidence; it does not add inferred IDs to your settings.
+K checks local NuGet repository signatures, including countersigned packages
+in a proxy cache. This check requires no public lookup. Decline separate
+remote catalog access for an offline run. A signature check validates the
+archive against pinned historical NuGet.org signers, not current revocation,
+publisher identity, software safety or permission to upgrade.
+
+V is optional. Only with organizational authorization, select exact package
+IDs separated by ; from the eligible list. Review the displayed versions.
+VERIFY sends those IDs and versions to api.nuget.org to download packages
+for in-memory comparison. Enter cancels the public request. No upload.
+Do not select private IDs. A name and version alone never qualify.
+Internal prefixes, producer claims and incomplete evidence prevent lookup.
+Matching results are cached against the archive, not written into settings.
+Private mirrors and flat files alone are not public source evidence.
+Use E / external only for independently confirmed IDs.
 
 Extract the whole ZIP to a short path such as C:\UA. Read Migration.md first
 if you have a UA-Incremental installation. Leave running jobs alone.
