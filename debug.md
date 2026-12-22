@@ -49,4 +49,10 @@ Import-Csv .\PackageOrigins.csv |
     Sort-Object Count -Descending |
     Select-Object Count, Name
 
+
+Import-Csv .\PackageOrigins.csv |
+    Group-Object { $_.'Workbench evidence' -replace ': .*$', '' } |
+    Sort-Object Count -Descending |
+    Select-Object Count, Name
+
 ```
