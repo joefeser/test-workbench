@@ -13,3 +13,11 @@ Where-Object { $_ -like 'Uncertain link:*' } |
 Group-Object { ($_ -split ' / ')[-1] } |
 Sort-Object Count -Descending |
 Select-Object Count, Name
+
+
+
+
+(Get-Content discovery.json -Raw | ConvertFrom-Json).repos |
+    Where-Object status -eq 'skipped' |
+    Group-Object reason |
+    Select-Object Count, Name
