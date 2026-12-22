@@ -55,4 +55,30 @@ Import-Csv .\PackageOrigins.csv |
     Sort-Object Count -Descending |
     Select-Object Count, Name
 
+
+
+
+
+!
+
+Import-Csv .\Coverage.csv |
+    Where-Object Status -eq 'skipped' |
+    Format-List
+
+Import-Csv .\Producers.csv |
+    Group-Object Evidence |
+    Select-Object Count, Name
+
+Import-Csv .\Unknowns.csv |
+    Group-Object Kind |
+    Sort-Object Count -Descending |
+    Select-Object Count, Name
+
+Import-Csv .\PackageOrigins.csv |
+    Group-Object { $_.'Workbench evidence' -replace ': .*$','' } |
+    Sort-Object Count -Descending |
+    Select-Object Count, Name
+
+
+
 ```
