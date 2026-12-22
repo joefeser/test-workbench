@@ -100,6 +100,8 @@ if(data.live)$('#stamp').textContent=(data.summary.online?'Network enabled':'Off
 $('#policy').textContent=data.policy+' · Available versions reflect local cache evidence. Current means the declared pin. Internal prefixes are hints only. '+data.prefix;
 $('#digest').textContent='Graph SHA-256 '+data.digest;
 const alerts=[data.summary?.target?'Only '+data.summary.target+' refreshed. Other snapshots have unchecked freshness':'',data.summary?.absent?'Absent assignments: '+data.summary.absent:'',data.planError,data.catalogNote,missing?missing+(missing===1?' repository without a plan':' repositories without plans'):'',skips?'Skipped checkouts: '+skips:'',unordered?unordered+' repositories with uncertain ordering or cycles':''].filter(Boolean);
+const missingProducers=catalog.filter(r=>r[5]?.includes('Producer not found')).length;
+if(missingProducers)alerts.push('Producer not found: '+missingProducers+' (Repositories)');
 if(alerts.length){$('#warning').hidden=false;$('#warning').textContent=alerts.join(' · ')+'. Check coverage and blockers before handing off.';}
 for(const [label,num,sub,destination,filter] of [
  data.live?['Repository coverage',data.summary.covered+' / '+omitted.filter(x=>['scanned','skipped'].includes(x[1])).length,'Scanned or reused / in scope','Scope & scans']:['Repository coverage',(catalog.length-missing)+' / '+catalog.length,'With plans / in graph','Repositories'],
