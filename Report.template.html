@@ -16,6 +16,20 @@ button,input,select{color:inherit;background:white;font:inherit;border:1px solid
 .scroll{overflow:auto;max-height:68vh;border-radius:0 0 12px 12px}table{border-collapse:separate;border-spacing:0;text-align:left;width:100%;font-size:13px}td,th{border-bottom:1px solid #e4eaee;padding:11px 14px;vertical-align:top;overflow-wrap:anywhere;min-width:86px;max-width:380px}th{background:#f6f8fa;color:#465e73;font-size:12px;position:sticky;top:0;white-space:nowrap}td:first-child{font-weight:600;min-width:125px}tr:hover td{background:#f6fbfb}td small{display:block}summary{cursor:pointer;color:var(--teal)}details div{padding:6px 0}td small{max-width:275px}td b{color:var(--teal)}td.reason{min-width:215px}em{font-size:12px;font-weight:600;border-radius:5px;background:#eaf0f6;display:inline-block;font-style:normal;padding:3px 7px}.Review{background:#d9f5ee;color:#00665b}.Verify,.Investigate,.Blocked{background:#fff0db;color:#8c4d05}.Wait{background:#e9edfe;color:#374f92}
 #context{font-size:13px}footer{font-size:12px;overflow-wrap:anywhere;padding-bottom:18px}#empty{padding:26px;text-align:center}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr;gap:12px}.bar,.tabs{gap:9px}.spacer{margin-left:0}.bar{padding:10px 0}.stats div{padding:0 12px}.controls>*{flex:auto}.tabs button{padding:8px 0}h1{font-size:24px}}
+#summary button{border:none;padding:2px 0;background:none;color:var(--teal);font-size:13px}
+#summary button:hover{text-decoration:underline}#export{margin-left:auto}#owner:not([hidden])+#export{margin-left:0}
+.stats{padding:6px}.stats button{text-align:left;border:0;border-radius:8px;padding:10px 16px}.stats small{font-weight:400}.stats span:after{content:" ↗";color:var(--teal)}
+.tabs{gap:4px 16px;padding:6px 16px}.tabs button{padding:8px 0;font-size:13px;white-space:nowrap}
+.tabs small{margin-left:5px;background:#ebf0f4;border-radius:5px;padding:2px 5px;font-variant-numeric:tabular-nums}
+.tabs [aria-pressed=true] small{background:#d9f5ee;color:#00574e}
+#quick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#quick button,#pager button,#size{font-size:13px;padding:5px 10px}
+#quick [aria-pressed=true]{background:#10293e;color:white}#quick [aria-pressed=true] small{color:#d5fffa}
+#pager{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
+#pager button{min-width:32px}#page{min-width:92px;text-align:center}
+#size{margin-left:4px}#count,#page{font-variant-numeric:tabular-nums}
+#actions{padding-block:9px}#hint{font-size:12px;color:var(--muted)}
+@media(max-width:760px){.stats button{padding:8px}.tabs{gap:4px 12px}#pager{width:100%}}
 </style></head><body>
 <header><div class="bar"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 9 16 3l13 6-13 6zM3 16l13 6 13-6M3 23l13 6 13-6"/></svg><span class="brand">Modernization Kit</span><small>Upgrade Authority / 4bb7d3f</small><span class="tag spacer" id="mode"></span><span class="tag">Review only</span></div></header>
 <main>
@@ -23,13 +37,19 @@ button,input,select{color:inherit;background:white;font:inherit;border:1px solid
 <p id="summary"></p>
 <div id="warning" hidden></div>
 <div class="stats" id="stats"></div>
+<div id="quick" role="group" aria-label="Estate shortcuts"></div>
 <section id="phases"><div class="line"><h2>Dependency phases</h2><small class="spacer">Observed producer order · publication must be verified separately</small></div>
 <nav aria-label="Select phase"></nav><p id="context"></p></section>
 <section><div class="tabs" id="tabs"></div>
 <div class="controls"><input type="search" id="search" aria-label="Search" placeholder="Find a repository, package or framework">
 <select id="repo" aria-label="Repository"></select><select id="pkg" aria-label="Package"></select><select id="tfm" aria-label="Framework"></select>
 <select id="state" aria-label="Review queue"></select><button id="reset">Reset</button></div>
-<div class="line" id="actions"><strong id="count" aria-live="polite"></strong><span id="hint"></span><label class="spacer" for="owner">Assign to</label><input id="owner" maxlength="100" placeholder="Developer name"><button id="export">Export CSV</button></div>
+<div class="line" id="actions"><strong id="count" aria-live="polite"></strong><div id="pager" role="group" aria-label="Table pages">
+<label>Rows<select id="size" aria-label="Rows per page"><option>50</option><option selected>100</option><option>250</option><option>500</option></select></label>
+<button id="first" aria-label="First page">«</button><button id="prev" aria-label="Previous page">‹</button>
+<span id="page" aria-live="polite"></span>
+<button id="next" aria-label="Next page">›</button><button id="last" aria-label="Last page">»</button>
+</div><span id="hint"></span><label class="spacer" for="owner">Assign to</label><input id="owner" maxlength="100" placeholder="Developer name"><button id="export">Export CSV</button></div>
 <div class="scroll"><table><thead></thead><tbody></tbody></table><p id="empty" hidden>No rows match. Try All phases or reset the filters.</p></div>
 </section>
 <footer><p id="policy"></p>Kit #75 remains on hold. A review assignment grants no authority to edit or publish. Evidence may be stale. Confirm project membership, lockfiles, overrides and shared pins before relying on proposals.<p id="digest"></p></footer>
@@ -47,88 +67,166 @@ function el(tag,text,cls){
 }
 const distinct=a=>[...new Set(a.filter(Boolean))].sort();
 const choices=(id,label,values)=>{
- const sel=$(id);sel.append(new Option(label,''));
+ const sel=$(id);sel.replaceChildren();sel.append(new Option(label,''));
  distinct(values).forEach(x=>sel.append(new Option(x,x)));
 };
 const sizes=Array.from({length:depth},(_,i)=>catalog.filter(r=>r[0]===String(i+1)).length);
 const unordered=catalog.filter(r=>r[0]==='Blocked').length;
-const reviewed=tasks.filter(r=>['Review','Verify'].includes(r[9]));
+const queues={};
+const packagesByRepo=new Map();
+for(const r of tasks){
+ queues[r[9]]=(queues[r[9]]||0)+1;
+ if(!packagesByRepo.has(r[1]))packagesByRepo.set(r[1],new Set());
+ packagesByRepo.get(r[1]).add(r[3]);
+}
+const frameworksByRepo=new Map(catalog.map(r=>[r[1],r[2]]));
+const total=(...names)=>names.reduce((n,key)=>n+(queues[key]||0),0);
 const missing=catalog.filter(r=>r[6]==='No').length;
-const issues=tasks.filter(r=>['Investigate','Blocked','Verify'].includes(r[9])).length;
+const issues=total('Investigate','Verify');
 const excluded=distinct(omitted.filter(r=>['Excluded','out-of-scope'].includes(r[1])).map(r=>r[0]));
 const skips=omitted.filter(r=>r[1]==='skipped').length;
 $('#stamp').textContent=data.time;
 $('#mode').textContent=data.sample?'Synthetic estate':data.live?'TraceMap · local analysis':data.refresh?'Reimported local scans':'Existing snapshot';
-$('#summary').textContent=reviewed.filter(r=>r[9]==='Review').length+' Phase 1 upgrade candidates for review · '+reviewed.filter(r=>r[9]==='Verify').length+' evidence checks · '+issues+' rows to investigate (includes checks). No upgrade approved.';
+for(const [text,state] of [[total('Review')+' Phase 1 upgrade candidates','Review'],[total('Verify')+' evidence checks','Verify'],[issues+' verification warnings (includes checks)','']]){
+ const button=el('button',text);
+ button.onclick=()=>{
+  switchView(state?'Assignments':'Warnings',state?'1':'','',state);
+  $('#tabs').scrollIntoView({block:'nearest'});
+ };
+ $('#summary').append(button,' · ');
+}
+$('#summary').append('No upgrade approved.');
 if(data.live)$('#stamp').textContent=(data.summary.online?'Network enabled':'Offline')+' · '+data.summary.scanned+' scans · '+data.summary.cached+' cached · '+data.time;
 $('#policy').textContent=data.policy+' · Available versions reflect local cache evidence. Current means the declared pin. Internal prefixes are hints only. '+data.prefix;
 $('#digest').textContent='Graph SHA-256 '+data.digest;
-const alerts=[data.summary?.target?'Only '+data.summary.target+' refreshed. Other snapshots have unchecked freshness':'',data.summary?.absent?data.summary.absent+' assigned repositories absent from scans (see Scope & scans)':'',data.planError,data.catalogNote,missing?missing+(missing===1?' repository without a plan':' repositories without plans'):'',skips?skips+' skipped checkouts':'',unordered?unordered+' repositories with uncertain ordering or cycles':''].filter(Boolean);
+const alerts=[data.summary?.target?'Only '+data.summary.target+' refreshed. Other snapshots have unchecked freshness':'',data.summary?.absent?'Absent assignments: '+data.summary.absent:'',data.planError,data.catalogNote,missing?missing+(missing===1?' repository without a plan':' repositories without plans'):'',skips?'Skipped checkouts: '+skips:'',unordered?unordered+' repositories with uncertain ordering or cycles':''].filter(Boolean);
 if(alerts.length){$('#warning').hidden=false;$('#warning').textContent=alerts.join(' · ')+'. Check coverage and blockers before handing off.';}
-for(const [label,num,sub] of [
- data.live?['Repository coverage',data.summary.covered+' / '+omitted.filter(x=>['scanned','skipped'].includes(x[1])).length,'Scanned or reused / in scope']:['Repository coverage',(catalog.length-missing)+' / '+catalog.length,'With plans / in graph'],
- ['Observed phases',depth,unordered+' unordered repositories'],
- ['Named exclusions',excluded.length,data.manifest?skips+' skipped in scan ledger':'Skipped count unknown · no ledger'],
- ['Graph unknowns',gaps.length,'See evidence gaps for details']]){
- const d=el('div');d.append(el('span',label),el('b',num),el('small',sub));$('#stats').append(d);
+for(const [label,num,sub,destination,filter] of [
+ data.live?['Repository coverage',data.summary.covered+' / '+omitted.filter(x=>['scanned','skipped'].includes(x[1])).length,'Scanned or reused / in scope','Scope & scans']:['Repository coverage',(catalog.length-missing)+' / '+catalog.length,'With plans / in graph','Repositories'],
+ ['Observed phases',depth,unordered+' unordered repositories','Repositories'],
+ ['Named exclusions',excluded.length,data.manifest?skips+' skipped in scan ledger':'Skipped count unknown · no ledger','Scope & scans','Excluded'],
+ ['Graph unknowns',gaps.length,'See evidence gaps for details','Evidence gaps']]){
+ const d=el('button');d.append(el('span',label),el('b',num),el('small',sub));
+ d.onclick=()=>shortcut(destination,filter);
+ $('#stats').append(d);
 }
-choices('#repo','All repositories',tasks.map(r=>r[1]));
-choices('#pkg','All packages',[...tasks.map(r=>r[3]),...data.resolved.map(r=>r[1]),...data.producers.map(r=>r[1])]);
-choices('#tfm','All frameworks',tasks.flatMap(r=>r[2].split('; ')));
-choices('#state','All queues',tasks.map(r=>r[9]));
-let phase=depth?'1':'',view='Assignments',csv=[],columns=[];
-const views=['Assignments','Inventory','Resolved','Producers','Blockers','Repositories','Dependencies','Evidence gaps','Scope & scans'];
-function switchView(v){
- view=v;$('#state').value='';
- if(['Evidence gaps','Scope & scans','Blockers','Resolved','Producers'].includes(v))phase='';
- resetFilters();render();
+const phaseOf=new Map(catalog.map(r=>[r[1],r[0]]));
+const levels=['Phase','Repository','Framework','Requires','Consumers','Concerns','Plan','Revision'];
+// Column indexes belong to the existing report contract. Never derive levels from warnings.
+const views={
+ 'Assignments':{rows:tasks,allow:['Review','Wait','Verify'],count:total('Review','Wait','Verify')},
+ 'Inventory':{rows:tasks},
+ 'Resolved':{rows:data.resolved,headers:['Repository','Package','Resolved','Relation','Framework','Via','Evidence file','Provenance'],repo:0,pkg:1,tfm:4},
+ 'Producers':{rows:data.producers,headers:['Repository','Package','Version','Evidence','Publication','Workflow'],repo:0,pkg:1},
+ 'Blockers':{rows:catalog,headers:levels,repo:1,tfm:2,count:unordered},
+ 'Warnings':{rows:tasks,allow:['Verify','Investigate'],count:issues},
+ 'Repositories':{rows:catalog,headers:levels,repo:1,tfm:2},
+ 'Dependencies':{rows:edges,headers:['Consumer','Producer','Package','Evidence'],repo:0,pkg:2},
+ 'Evidence gaps':{rows:gaps,headers:['Kind','Subject','Detail'],global:true},
+ 'Scope & scans':{rows:omitted,headers:['Repository','Status','Reason'],global:true}
+};
+for(const v of Object.values(views))if(v.rows===tasks)Object.assign(v,{repo:1,pkg:3,tfm:2});
+const scopeTests={
+ Skipped:r=>r[1]==='skipped',
+ Excluded:r=>['Excluded','out-of-scope'].includes(r[1]),
+ Absent:r=>r[1]==='assigned-absent'
+};
+let phase=depth?'1':'',view='Assignments',scope='',csv=[],columns=[],page=0;
+function resetFilters(){
+ scope='';
+ for(const id of ['search','repo','pkg','tfm','state'])$('#'+id).value='';
 }
-function resetFilters(){for(const id of ['search','repo','pkg','tfm','state'])$('#'+id).value='';}
-function setButtons(parent,entries,active,click){
- for(const [id,name,count] of entries){
-  const b=el('button',name);
-  if(count!=null)b.append(el('small',count+' repos'));
-  b.dataset.key=id;b.onclick=()=>click(id);$(parent).append(b);
+function shortcut(name,filter=''){
+ switchView(name,'',filter);
+ document.querySelector('#tabs').scrollIntoView({block:'nearest'});
+}
+function switchView(name,level,filter='',queue=''){
+ view=name;
+ phase=level??(views[name].global||['Resolved','Producers','Blockers','Warnings'].includes(name)?'':phase);
+ resetFilters();scope=filter;
+ const v=views[view];
+ // Build select lists on first entry only. Large resolved rows are untouched until requested.
+ if(!v.options){
+  const opts=v.options={};
+  for(const key of ['repo','pkg','tfm'])if(v[key]!=null)opts[key]=new Set();
+  if(v.rows===catalog)opts.pkg=new Set();
+  if(v.rows===edges)opts.tfm=new Set();
+  for(const row of v.rows){
+   if(view==='Blockers'&&row[0]!=='Blocked'||v.allow&&!v.allow.includes(row[9]))continue;
+   opts.repo?.add(row[v.repo]);
+   if(v.rows===catalog){
+    for(const pkg of packagesByRepo.get(row[1])||[])opts.pkg.add(pkg);
+   }else opts.pkg?.add(row[v.pkg]);
+   if(opts.tfm)for(const f of (frameworks(v,row)||'').split('; '))opts.tfm.add(f);
+  }
  }
+ for(const [key,label] of Object.entries({repo:'All repositories',pkg:'All packages',tfm:'All frameworks'})){
+  $('#'+key).hidden=!v.options[key];
+  choices('#'+key,label,[...(v.options[key]||[])]);
+ }
+ $('#state').hidden=v.rows!==tasks;
+ choices('#state','All queues',v.allow||Object.keys(queues));
+ $('#state').value=queue;
+ render();
 }
-setButtons('nav',[['','All phases',catalog.length],...sizes.map((n,i)=>[String(i+1),'Phase '+(i+1),n]),...(unordered?[['Blocked','Unordered',unordered]]:[])],phase,id=>{
- phase=id;if(id==='Blocked')view='Blockers';else if(!['Assignments','Inventory','Resolved','Producers'].includes(view))view='Assignments';
- resetFilters();render();
-});
-setButtons('#tabs',views.map(v=>[v,v]),view,switchView);
+function addButton(parent,id,label,count,click){
+ const b=el('button',label);
+ b.dataset.key=id;b.onclick=click;
+ if(parent==='nav')b.append(el('small',count+' repos'));
+ else{
+  b.setAttribute('aria-label',label);
+  b.append(el('small',' '+count.toLocaleString('en-US')));
+  b.setAttribute('aria-description',count+' rows across all phases');
+  b.title=count+' rows across all phases, before filters';
+ }
+ $(parent).append(b);
+}
+for(const [id,label,n] of [['','All phases',catalog.length],...sizes.map((n,i)=>[String(i+1),'Phase '+(i+1),n]),...(unordered?[['Blocked','Unordered',unordered]]:[])]){
+ addButton('nav',id,label,n,()=>switchView(id==='Blocked'?'Blockers':views[view].global||view==='Blockers'?'Assignments':view,id));
+}
+for(const [name,v] of Object.entries(views))addButton('#tabs',name,name,v.count??v.rows.length,()=>switchView(name));
+for(const [name,test] of Object.entries(scopeTests))addButton('#quick',name,name,omitted.filter(test).length,()=>shortcut('Scope & scans',name));
+addButton('#quick','Blockers','Ordering blockers',unordered,()=>shortcut('Blockers'));
+addButton('#quick','Warnings','Verification warnings',issues,()=>shortcut('Warnings'));
+function frameworks(v,row){return v.rows===edges?frameworksByRepo.get(row[0]):row[v.tfm];}
 function render(){
- const assignment=view==='Assignments',inventory=view==='Inventory',queue=assignment||inventory||view==='Blockers';
- const global=['Evidence gaps','Scope & scans'].includes(view);
- for(const o of $('#state').options)o.hidden=assignment&&o.value!==''&&!['Review','Verify','Wait'].includes(o.value);
- const needle=$('#search').value.trim().toLowerCase();
- const match=r=>!needle||r.join(' ').toLowerCase().includes(needle);
- const phaseOk=r=>!phase||r[0]===phase;
- const selected=tasks.filter(r=>phaseOk(r)&&(!$('#repo').value||r[1]===$('#repo').value)&&(!$('#pkg').value||r[3]===$('#pkg').value)&&(!$('#tfm').value||r[2].split('; ').includes($('#tfm').value))&&(!$('#state').value||r[9]===$('#state').value));
- const keys=new Set(selected.map(r=>r[1]));
- const sliced=selected.filter(r=>match(r)&&(inventory||(assignment?['Review','Wait','Verify']:['Investigate','Blocked','Verify']).includes(r[9])));
+ const v=views[view], needle=$('#search').value.trim().toLowerCase();
+ const repo=$('#repo').value,pkg=$('#pkg').value,tfm=$('#tfm').value,state=$('#state').value;
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.key===phase);
  for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',b.dataset.key===view);
- for(const id of ['repo','pkg','tfm'])$('#'+id).hidden=global;
- if(view==='Producers')$('#tfm').hidden=true;
- $('#state').hidden=!inventory&&!assignment;
- $('#context').textContent=phase==='1'?'No observed upstream. Review = proposed upgrade. Verify = evidence only. Missing locks or producers can hide dependencies.':phase==='Blocked'?'Resolve the cycle before sequencing its downstream consumers.':phase?'Phase '+phase+' must wait for upstream publications. Refresh evidence before assigning any changes.':'All observed levels. A phase follows the deepest known producer. Unresolved producer identities can change this order.';
- let headers,rows;
- if(queue){
-  columns=data.fields;csv=sliced;
-  headers=['Repository','Package','Current','Available','Permitted','Source / site','Queue','Policy & evidence'];
-  rows=sliced.map(r=>[[r[1],'Phase '+r[0]+' / '+(r[2]||'TFM unknown')],[r[3],r[22]],r[4],r[5],r[6],[r[7],r[8]],r[9],
-   [r[10]||r[19]||'No evidence',r[11]?'Requires '+r[11]:r[12]?'Used by '+r[12]:'']]);
- }else{
-  const within=r=>(!phase||catalog.some(c=>c[0]===phase&&c[1]===r[0]))&&(!$('#repo').value||$('#repo').value===r[0])&&(!$('#pkg').value||$('#pkg').value===r[1]);
-  const tab={
-   'Resolved':[['Repository','Package','Resolved','Relation','Framework','Via','Evidence file','Provenance'],data.resolved.filter(r=>within(r)&&(!$('#tfm').value||r[4]===$('#tfm').value))],
-   'Producers':[['Repository','Package','Version','Evidence','Publication','Workflow'],data.producers.filter(within)],
-   'Repositories':[['Phase','Repository','Framework','Requires','Consumers','Concerns','Plan','Revision'],catalog.filter(r=>keys.has(r[1]))],
-   'Dependencies':[['Consumer','Producer','Package','Evidence'],edges.filter(r=>keys.has(r[0])&&(!$('#pkg').value||r[2]===$('#pkg').value))],
-   'Evidence gaps':[['Kind','Subject','Detail'],gaps],
-   'Scope & scans':[['Repository','Status','Reason'],omitted]
-  }[view];columns=headers=tab[0];csv=rows=tab[1].filter(match);
- }
+ for(const b of document.querySelectorAll('#quick button'))b.setAttribute('aria-pressed',b.dataset.key===(scope||view));
+ $('#context').textContent=view==='Blockers'?'Unordered repositories only. Inspect upstream evidence and cycles in Concerns. Verification warnings alone do not block sequencing.':
+  view==='Warnings'?'Verify and Investigate rows need evidence or policy checks. See Blockers for unordered repositories.':
+  phase==='1'?'No observed upstream. Review = proposed upgrade. Verify = evidence only. Missing locks or producers can hide dependencies.':
+  phase==='Blocked'?'Resolve upstream evidence gaps or cycles before sequencing.':
+  phase?'Phase '+phase+' must wait for upstream publications. Refresh evidence before assigning any changes.':'All phases. Tab counts are estate totals. Search and export apply to all matching rows.';
+ columns=v.headers||data.fields;
+ const all=!scope&&view!=='Blockers'&&!v.allow&&!phase&&!repo&&!pkg&&!state&&!tfm&&!needle;
+ csv=all?v.rows:v.rows.filter(r=>{
+  if(scope&&!scopeTests[scope](r))return false;
+  if(view==='Blockers'&&r[0]!=='Blocked')return false;
+  if(v.allow&&!v.allow.includes(r[9]))return false;
+  if(phase&&phaseOf.get(r[v.repo])!==phase)return false;
+  if(repo&&r[v.repo]!==repo||state&&r[9]!==state)return false;
+  if(pkg&&(v.rows===catalog?!packagesByRepo.get(r[1])?.has(pkg):r[v.pkg]!==pkg))return false;
+  if(tfm&&!(frameworks(v,r)||'').split('; ').includes(tfm))return false;
+  return !needle||r.join(' ').toLowerCase().includes(needle);
+ });
+ showPage(0);
+}
+const size=()=>Number($('#size').value);
+function showPage(index){
+ const pages=Math.ceil(csv.length/size());
+ page=Math.max(0,Math.min(index,pages-1));
+ const start=page*size(),end=Math.min(start+size(),csv.length);
+ $('#first').disabled=$('#prev').disabled=page===0;
+ $('#last').disabled=$('#next').disabled=page+1>=pages;
+ $('#page').textContent='Page '+(pages?page+1:0)+' of '+pages;
+ const v=views[view],queue=v.rows===tasks,assignment=view==='Assignments';
+ const headers=v.headers||['Repository','Package','Current','Available','Permitted','Source / site','Queue','Policy & evidence'];
+ const chunk=csv.slice(start,end);
+ const rows=queue?chunk.map(r=>[[r[1],'Phase '+r[0]+' / '+(r[2]||'TFM unknown')],[r[3],r[22]],r[4],r[5],r[6],[r[7],r[8]],r[9],
+   [r[10]||r[19]||'No evidence',r[11]?'Requires '+r[11]:r[12]?'Used by '+r[12]:'']]):chunk;
  const tr=el('tr');headers.forEach(h=>tr.append(el('th',h)));$('thead').replaceChildren(tr);
  const body=document.createDocumentFragment();
  for(const row of rows){
@@ -146,8 +244,8 @@ function render(){
   });body.append(line);
  }
  $('tbody').replaceChildren(body);$('.scroll').scrollTop=0;
- $('#count').textContent=rows.length+' '+(assignment?'assignments':'rows');
- $('#hint').textContent=assignment?'· '+distinct(csv.map(r=>r[1])).length+' repositories · review only':global?'· estate-wide':'';
+ $('#count').textContent=(end?(start+1)+'–'+end+' of ':'')+csv.length.toLocaleString('en-US')+' '+(assignment?'assignments':'rows');
+ $('#hint').textContent=scope||'CSV includes all matches';
  $('#empty').hidden=rows.length!==0;
  for(const element of [$('#owner'),$('label[for=owner]')])element.hidden=!assignment;
  $('#export').disabled=!rows.length;
@@ -160,7 +258,8 @@ function quote(value){
 }
 $('#export').onclick=()=>{
  const rows=csv.map(row=>{
-  const copy=row.slice();if(view==='Assignments')copy[14]=$('#owner').value.trim();
+  if(view!=='Assignments')return row;
+  const copy=row.slice();copy[14]=$('#owner').value.trim();
   return copy;
  });
  const content=[columns,...rows].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
@@ -168,7 +267,12 @@ $('#export').onclick=()=>{
  a.download=(phase?'Phase'+phase:'Estate')+'-'+view.replace(/[^a-z]/gi,'')+'.csv';
  a.click();$('#hint').textContent='Download requested · '+rows.length+' rows · '+a.download;setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
+$('#first').onclick=()=>showPage(0);
+$('#prev').onclick=()=>showPage(page-1);
+$('#next').onclick=()=>showPage(page+1);
+$('#last').onclick=()=>showPage(Infinity);
+$('#size').onchange=()=>showPage(0);
 $('.controls').oninput=render;
 $('#reset').onclick=()=>{resetFilters();render();};
-render();
+switchView(view,phase);
 </script></body></html>

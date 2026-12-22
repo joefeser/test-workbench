@@ -11,9 +11,14 @@ if not exist "scanner\tracemap.dll" (
  exit /b 1
 )
 dotnet "%~dp0EstateReport.dll"
-if errorlevel 1 echo Stopped or incomplete. Review the messages above and the results folder.
+set "runExit=%errorlevel%"
+if not "%runExit%"=="0" (
+ echo.
+ echo Workbench stopped or incomplete. Exit code %runExit%.
+ echo Review the error above. If a results folder was created, check UA.log and timings.json.
+)
 pause
-exit /b
+exit /b %runExit%
 :requirements
 echo This build requires .NET SDK 10 and Git for Windows on PATH.
 echo See Guide.html or run Prerequisites.cmd if software installation is approved.
