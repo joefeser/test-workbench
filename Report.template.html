@@ -111,7 +111,7 @@ for(const [label,num,sub,destination,filter] of [
  data.live?['Repository coverage',data.summary.covered+' / '+omitted.filter(x=>['scanned','skipped'].includes(x[1])).length,'Scanned or reused / in scope','Scope & scans']:['Repository coverage',(catalog.length-missing)+' / '+catalog.length,'With plans / in graph','Repositories'],
  ['Observed phases',depth,unordered+' unordered repositories','Repositories'],
  ['Named exclusions',excluded.length,data.manifest?skips+' skipped in scan ledger':'Skipped count unknown · no ledger','Scope & scans','Excluded'],
- ['Graph unknowns',gaps.length,'See evidence gaps for details','Evidence gaps']]){
+ ['Open evidence gaps',gaps.length,data.summary.unknowns+' raw · '+data.externalGaps.length+' verified external','Evidence gaps']]){
  const d=el('button');d.append(el('span',label),el('b',num),el('small',sub));
  d.onclick=()=>shortcut(destination,filter);
  $('#stats').append(d);
@@ -123,7 +123,9 @@ const views={
  'Assignments':{rows:tasks,allow:['Review','Wait','Verify'],count:total('Review','Wait','Verify')},
  'Inventory':{rows:tasks},
  'Resolved':{rows:data.resolved,headers:['Repository','Package','Resolved','Relation','Framework','Via','Evidence file','Provenance'],repo:0,pkg:1,tfm:4},
- 'Producers':{rows:data.producers,headers:['Repository','Package','Version','Evidence','Publication','Workflow'],repo:0,pkg:1},
+ 'Producers':{rows:data.producers,headers:data.producerFields,repo:0,pkg:1},
+ 'Identity checks':{rows:data.producers.filter(row=>row[9]),headers:data.producerFields,repo:0,pkg:1},
+ 'Verified external':{rows:data.externalGaps,headers:['Package','Proof'],global:true},
  'Blockers':{rows:catalog,headers:levels,repo:1,tfm:2,count:unordered},
  'Warnings':{rows:tasks,allow:['Verify','Investigate'],count:issues},
  'Repositories':{rows:catalog,headers:levels,repo:1,tfm:2},
@@ -148,7 +150,7 @@ function shortcut(name,filter=''){
 }
 function switchView(name,level,filter='',queue=''){
  view=name;
- phase=level??(views[name].global||['Inventory','Resolved','Producers','Blockers','Warnings'].includes(name)?'':phase);
+ phase=level??(views[name].global||['Inventory','Resolved','Producers','Identity checks','Blockers','Warnings'].includes(name)?'':phase);
  resetFilters();scope=filter;
  const v=views[view];
  // Build select lists on first entry only. Large resolved rows are untouched until requested.
