@@ -30,6 +30,9 @@ button,input,select{color:inherit;background:white;font:inherit;border:1px solid
 #size{margin-left:4px}#count,#page{font-variant-numeric:tabular-nums}
 #actions{padding-block:9px}#hint{font-size:12px;color:var(--muted)}
 @media(max-width:760px){.stats button{padding:8px}.tabs{gap:4px 12px}#pager{width:100%}}
+td.reason summary span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#23394a}
+td.reason details div{max-height:30vh;overflow:auto}
+td.reason details small{margin-top:6px}
 </style></head><body>
 <header><div class="bar"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 9 16 3l13 6-13 6zM3 16l13 6 13-6M3 23l13 6 13-6"/></svg><span class="brand">Modernization Kit</span><small>Upgrade Authority / 4bb7d3f</small><span class="tag spacer" id="mode"></span><span class="tag">Review only</span></div></header>
 <main>
@@ -97,7 +100,7 @@ for(const [text,state] of [[total('Review')+' Phase 1 upgrade candidates','Revie
 }
 $('#summary').append('No upgrade approved.');
 if(data.live)$('#stamp').textContent=(data.summary.online?'Network enabled':'Offline')+' · '+data.summary.scanned+' scans · '+data.summary.cached+' cached · '+data.time;
-$('#policy').textContent=data.policy+' · Available versions reflect local cache evidence. Current means the declared pin. Internal prefixes are hints only. '+data.prefix;
+$('#policy').textContent=data.policy+' · Permitted reflects compatibility and supplied policies only, not approval. Available versions reflect catalog evidence. Current means the declared pin. Internal prefixes are hints only. '+data.prefix;
 $('#digest').textContent='Graph SHA-256 '+data.digest;
 const alerts=[data.summary?.target?'Only '+data.summary.target+' refreshed. Other snapshots have unchecked freshness':'',data.summary?.absent?'Absent assignments: '+data.summary.absent:'',data.planError,data.catalogNote,missing?missing+(missing===1?' repository without a plan':' repositories without plans'):'',skips?'Skipped checkouts: '+skips:'',unordered?unordered+' repositories with uncertain ordering or cycles':''].filter(Boolean);
 const missingProducers=catalog.filter(r=>r[5]?.includes('Producer not found')).length;
@@ -228,17 +231,23 @@ function showPage(index){
  const headers=v.headers||['Repository','Package','Current','Available','Permitted','Source / site','Queue','Policy & evidence'];
  const chunk=csv.slice(start,end);
  const rows=queue?chunk.map(r=>[[r[1],'Phase '+r[0]+' / '+(r[2]||'TFM unknown')],[r[3],r[22]],r[4],r[5],r[6],[r[7],r[8]],r[9],
-   [r[10]||r[19]||'No evidence',r[11]?'Requires '+r[11]:r[12]?'Used by '+r[12]:'']]):chunk;
+   [r[10]||r[19]||'No evidence',r[11]&&'Requires '+r[11],r[12]&&'Used by '+r[12]]]):chunk;
  const tr=el('tr');headers.forEach(h=>tr.append(el('th',h)));$('thead').replaceChildren(tr);
  const body=document.createDocumentFragment();
  for(const row of rows){
   const line=el('tr');
   row.forEach((v,i)=>{
    const td=el('td');
-   if(Array.isArray(v)){if(i===7&&v[0].length>125){
-     const detail=el('details');detail.append(el('summary',v[0].split(';')[0]+' · details'),el('div',v[0]));td.append(detail);
-    }else td.textContent=v[0]||'Unknown';
-    td.append(el('small',v[1]));if(i===7)td.className='reason';}
+   if(queue&&i===7){
+    td.className='reason';
+    const [reason,...links]=v;
+    if(reason.length>60||links.some(Boolean)){
+     const detail=el('details'),summary=el('summary','Details'),full=el('div',reason);
+     summary.append(el('span',reason.split(';')[0]||reason));
+     for(const link of links)if(link)full.append(el('small',link));
+     detail.append(summary,full);td.append(detail);
+    }else td.textContent=reason;
+   }else if(Array.isArray(v)){td.textContent=v[0]||'Unknown';td.append(el('small',v[1]));}
    else if(queue&&i===6)td.append(el('em',v,v));
    else if(queue&&i===4)td.append(el('b',v||'Unknown'));
    else td.textContent=v||(queue?'Unknown':'—');
