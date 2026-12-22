@@ -1,4 +1,13 @@
-UA ESTATE WORKBENCH    Private planning    TraceMap CLI + UA 4bb7d3f
+UA ESTATE WORKBENCH    Private planning    TraceMap CLI + UA 7c1f181
+
+Start.cmd: existing full scanner. Use K to reclassify saved evidence.
+Package-Evidence.cmd: optional trial using TraceMap 8d8ef4c26. First run:
+choose R to populate a separate package-evidence store. This uses your saved
+settings initially, then saves package-evidence.paths.json separately.
+Existing scan-local pack hints and accumulated ownership are not copied.
+Review producer and ownership differences before comparing plans.
+NotRun in this profile means source analysis was not requested; it does
+not certify a successful build. Use ScanCoverage.csv to inspect gaps.
 
 Extract the whole ZIP to a short path such as C:\UA. Read Migration.md first
 if you have a UA-Incremental installation. Leave running jobs alone.

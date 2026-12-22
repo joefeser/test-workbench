@@ -34,7 +34,7 @@ td.reason summary span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-l
 td.reason details div{max-height:30vh;overflow:auto}
 td.reason details small{margin-top:6px}
 </style></head><body>
-<header><div class="bar"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 9 16 3l13 6-13 6zM3 16l13 6 13-6M3 23l13 6 13-6"/></svg><span class="brand">Modernization Kit</span><small>Upgrade Authority / 4bb7d3f</small><span class="tag spacer" id="mode"></span><span class="tag">Review only</span></div></header>
+<header><div class="bar"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 9 16 3l13 6-13 6zM3 16l13 6 13-6M3 23l13 6 13-6"/></svg><span class="brand">Modernization Kit</span><small>Upgrade Authority / 7c1f181</small><span class="tag spacer" id="mode"></span><span class="tag">Review only</span></div></header>
 <main>
 <div class="line"><h1>Estate workbench</h1><small id="stamp" class="spacer"></small></div>
 <p id="summary"></p>
@@ -90,7 +90,7 @@ const issues=total('Investigate','Verify');
 const excluded=distinct(omitted.filter(r=>['Excluded','out-of-scope'].includes(r[1])).map(r=>r[0]));
 const skips=omitted.filter(r=>r[1]==='skipped').length;
 $('#stamp').textContent=data.time;
-$('#mode').textContent=data.sample?'Synthetic estate':data.live?'TraceMap · local analysis':data.refresh?'Reimported local scans':'Existing snapshot';
+$('#mode').textContent=data.sample?'Synthetic estate':data.summary?.scanProfile==='package-evidence'?'Package evidence only':data.live?'TraceMap · local analysis':data.refresh?'Reimported local scans':'Existing snapshot';
 for(const [text,state] of [[total('Review')+' Phase 1 upgrade candidates','Review'],[total('Verify')+' evidence checks','Verify'],[issues+' verification warnings (includes checks)','']]){
  const button=el('button',text);
  button.onclick=()=>{
