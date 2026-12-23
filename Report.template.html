@@ -144,7 +144,7 @@ const views={
 if(insights){
  $('#evidenceTabs').hidden=false;
  for(const [name,key,category,repo] of [
-  ['Remediation','Remediation',2],['Review actions','ReviewActions',1],
+  ['Remediation','Remediation',2],['Solution scope','SolutionScope',1,0],['Build rules','BuildRules',7,0],['Alternate restore','AlternateRestore',1,0],['Review actions','ReviewActions',1],
   ['Restore targets','RestoreReview',1,0],['Owner hints','OwnerHints',1],['Framework groups','FrameworkReview',1,0],
   ['Packed dependencies','PackReview',1,0],['Declaration checks','DeclarationReview',1,0],['Lock checks','LockReview',1,0],
   ['Build outputs','OutputReview',1,0],['Workflows','WorkflowReview',1,0],
