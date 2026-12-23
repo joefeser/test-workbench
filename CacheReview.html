@@ -33,7 +33,7 @@ $('#date').textContent='Snapshot '+at;
 $('#warning').textContent=problem+(totals.Exceptions?'Review exceptions: '+totals.Exceptions:'');
 for(const name of ['Baseline repositories','Verified caches','Observed phases','Open gaps (baseline)','Projects','Unlisted projects','Identical sibling files'])
  add(add($('#metrics'),'div',name),'strong',totals[name]);
-const views={GapReview:['Open gaps',0],ProjectLinks:['Project links',6],Membership:['Solution membership',3],Hygiene:['Project hygiene',5],Exceptions:['Exceptions',2]};
+const views={Remediation:['Remediation',2],ReviewActions:['Review actions',1],PackReview:['Packed dependencies',1],DeclarationReview:['Declaration checks',1],LockReview:['Lock checks',1],GapReview:['Open gaps',0],ProjectLinks:['Project links',6],Membership:['Solution membership',3],Hygiene:['Project hygiene',5],Exceptions:['Exceptions',2]};
 let current,page;
 function display(){
  const {fields,rows}=tables[current],index=views[current][1],q=$('input').value.trim().toLowerCase(),filter=$('select').value;
@@ -66,5 +66,5 @@ for(const [key,[title]] of Object.entries(views)){
 $('#prev').onclick=()=>{page--;display()};$('#next').onclick=()=>{page++;display()};
 $('input').oninput=$('select').onchange=()=>{page=0;display()};
 $('#reset').onclick=()=>{$('input').value='';openTab(current)};
-openTab('GapReview');
+openTab('Remediation');
 </script></body></html>

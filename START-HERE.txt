@@ -7,7 +7,12 @@ For a cache-only review run Review-Cache.cmd, not Refresh-Outputs.cmd.
 ReviewBrief.txt gives aggregate counts only. Each ReviewActions.csv row
 has one focus. Open its focus button in Report.html to inspect the evidence.
 Pack, lock and publisher hints do not close gaps or approve package edits.
-Report.html opens on Review actions, one row per remaining review gap.
+Offline Report.html opens on Remediation. Select a case number for its
+original actions, or Manifest, Sites or Locks for supporting evidence.
+Cases group related findings, not confirmed root causes. Repository hygiene
+does not change ordering. No case approves an upgrade.
+Staged package versions describe local artifacts, not the current source.
+Lock matches and project overlaps do not prove project ownership.
 Build outputs and Workflows show retained diagnostics by file. Producer
 checks join candidates and known consumers. Closure identifies project
 and framework gaps. Comparison shows the original breakdown by gap type.
