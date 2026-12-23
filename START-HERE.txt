@@ -8,7 +8,13 @@ Build outputs and Workflows show retained diagnostics by file. Producer
 checks join candidates and known consumers. Closure identifies project
 and framework gaps. Comparison shows the original breakdown by gap type.
 ReviewCounts.txt counts diagnostic rows separately from baseline gaps.
-No fresh workflow parsing, package lookup or closure evaluation occurs.
+B reads verified retained build outputs and lockfiles, and reads local staged
+.nupkg manifests for exact resolved versions. Staged files are not part of
+the historical snapshot. Repository metadata is a hint, not verified origin.
+No new workflow parsing, network request or build occurs in B.
+For sequence parser diagnostics, T on one affected checkout uses the newer
+parser on a fresh workflow scan. R preserves unchanged older generations.
+Do not use F just to update the parser.
 Needs review, Static evidence and Information only divide the baseline gaps.
 Scan coverage can show multiple reasons per repository. Project links are
 counted separately. Baseline.html preserves the historical report view.
