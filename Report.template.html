@@ -144,6 +144,8 @@ const views={
 if(insights){
  $('#evidenceTabs').hidden=false;
  for(const [name,key,category,repo] of [
+  ['Review actions','ReviewActions',1],['Build outputs','OutputReview',1,0],['Workflows','WorkflowReview',1,0],
+  ['Producer checks','ProducerReview',1],['Closure','ClosureReview',1,0],
   ['Comparison','Comparison'],['Gap details','Disposition',1],
   ['Scan coverage','CoverageReview',2,0],['Project hygiene','Hygiene',5,0],
   ['Membership','Membership',6,0],['Project links','ProjectLinks',10,0],['Exceptions','Exceptions',2,0]
@@ -274,7 +276,20 @@ function showPage(index){
   const line=el('tr');
   row.forEach((v,i)=>{
    const td=el('td');
-   if(view==='Comparison'&&i===0){
+   if(view==='Review actions'&&i===1){
+    const targets=v==='Original check'?['Gap details']:v.split(' + ');
+    if(row[2]==='scan-coverage'&&!targets.includes('Scan coverage'))targets.push('Scan coverage');
+    for(const target of targets){
+     const open=el('button',target);
+     open.onclick=()=>{
+      switchView(target,'','',target==='Gap details'?row[2]:'');
+      if(views[target].repo===0)$('#repo').value=row[0];
+      else $('#search').value=row[0];
+      render();
+     };
+     td.append(open);
+    }
+   }else if(view==='Comparison'&&i===0){
     const open=el('button',v);open.onclick=()=>switchView('Gap details','','',v);td.append(open);
    }else if(views[view].extra&&v?.length>160){
     const detail=el('details');detail.append(el('summary',v.slice(0,90)+'…'),el('div',v));td.append(detail);
@@ -326,5 +341,5 @@ $('#last').onclick=()=>showPage(Infinity);
 $('#size').onchange=()=>showPage(0);
 $('.controls').oninput=render;
 $('#reset').onclick=()=>{resetFilters();render();};
-if(insights?.historical)switchView('Comparison','');else switchView(view,phase);
+if(insights?.historical)switchView('Review actions','');else switchView(view,phase);
 </script></body></html>
