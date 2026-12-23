@@ -144,7 +144,7 @@ const views={
 if(insights){
  $('#evidenceTabs').hidden=false;
  for(const [name,key,category,repo] of [
-  ['Remediation','Remediation',8],['Evidence checks','EvidenceChecks',1],['Declaration matches','DeclarationMatches',1,0],['Solution scope','SolutionScope',1,0],['Build rules','BuildRules',7,0],['Alternate restore','AlternateRestore',1,0],['Review actions','ReviewActions',1],
+  ['Follow-up','FollowUp',1],['Remediation','Remediation',8],['Retained checks','RetainedChecks',1],['Evidence checks','EvidenceChecks',1],['Declaration matches','DeclarationMatches',1,0],['Solution scope','SolutionScope',1,0],['Build rules','BuildRules',7,0],['Alternate restore','AlternateRestore',1,0],['Review actions','ReviewActions',1],
   ['Restore targets','RestoreReview',1,0],['Owner hints','OwnerHints',1],['Framework groups','FrameworkReview',1,0],
   ['Packed dependencies','PackReview',1,0],['Declaration checks','DeclarationReview',1,0],['Lock checks','LockReview',1,0],
   ['Build outputs','OutputReview',1,0],['Workflows','WorkflowReview',1,0],
@@ -239,7 +239,7 @@ function render(){
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.key===phase);
  for(const b of document.querySelectorAll('#tabs button,#evidenceTabs button'))b.setAttribute('aria-pressed',b.dataset.key===view);
  for(const b of document.querySelectorAll('#quick button'))b.setAttribute('aria-pressed',b.dataset.key===(scope||view));
- $('#context').textContent=view==='Remediation'?'Cases show the least certain finding. Verified applies only to the named check, never upgrade approval.':v.extra?view+' · Static observations do not establish published package contents or authorize changes. Original gaps and ordering are unchanged.':view==='Blockers'?'Unordered repositories only. Inspect upstream evidence and cycles in Concerns. Verification warnings alone do not block sequencing.':
+ $('#context').textContent=view==='Follow-up'?'Unexplained checks only. Explained findings may still need action; see Retained checks.':view==='Remediation'?'Cases show the least certain finding. Verified applies only to the named check, never upgrade approval.':v.extra?view+' · Static observations do not establish published package contents or authorize changes. Original gaps and ordering are unchanged.':view==='Blockers'?'Unordered repositories only. Inspect upstream evidence and cycles in Concerns. Verification warnings alone do not block sequencing.':
   view==='Warnings'?'Verify and Investigate rows need evidence or policy checks. See Blockers for unordered repositories.':
   phase==='1'?'No observed upstream. Review = proposed upgrade. Verify = evidence only. Missing locks or producers can hide dependencies.':
   phase==='Blocked'?'Resolve upstream evidence gaps or cycles before sequencing.':
@@ -282,14 +282,15 @@ function showPage(index){
   const line=el('tr');
   row.forEach((v,i)=>{
    const td=el('td');
-   if(view==='Remediation'&&i===0){
+   if((view==='Remediation'||view==='Follow-up')&&i===0){
+    const unresolvedOnly=view==='Follow-up';
     const openCase=(name,label)=>{
      const btn=el('button',label);
      btn.title='Open '+name+' for '+v;
-     btn.onclick=()=>{switchView(name,'');$('#search').value='"'+v+'"';render()};
+     btn.onclick=()=>{switchView(name,'','',unresolvedOnly&&name==='Evidence checks'?'Unexplained':'');$('#search').value='"'+v+'"';render()};
      td.append(btn);
     };
-    openCase('Review actions',v+' · '+row[8]);
+    openCase('Review actions',view==='Follow-up'?v:v+' · '+row[8]);
     for(const [name,label] of [['Evidence checks','Checks'],['Packed dependencies','Manifest'],['Declaration checks','Sites'],['Declaration matches','Matches'],['Lock checks','Locks'],['Owner hints','Owners'],['Framework groups','Groups']]){
      if(views[name].rows.some(r=>r[views[name].headers.indexOf('Case')]===v))openCase(name,label);
     }
@@ -375,5 +376,5 @@ $('#last').onclick=()=>showPage(Infinity);
 $('#size').onchange=()=>showPage(0);
 $('.controls').oninput=render;
 $('#reset').onclick=()=>{resetFilters();render();};
-if(insights?.historical)switchView('Remediation','');else switchView(view,phase);
+if(insights?.historical)switchView(insights.tables.FollowUp.rows.length?'Follow-up':'Remediation','');else switchView(view,phase);
 </script></body></html>

@@ -33,7 +33,7 @@ $('#date').textContent='Snapshot '+at;
 $('#warning').textContent=problem+(totals.Exceptions?'Review exceptions: '+totals.Exceptions:'');
 for(const name of ['Baseline repositories','Verified caches','Observed phases','Open gaps (baseline)','Projects','Unlisted projects','Identical sibling files'])
  add(add($('#metrics'),'div',name),'strong',totals[name]);
-const views={RestoreReview:['Restore targets',1],OwnerHints:['Owner hints',1],FrameworkReview:['Framework groups',1],DeclarationMatches:['Declaration matches',1],SolutionScope:['Solution scope',1],BuildRules:['Build rules',7],AlternateRestore:['Alternate restore',1],Remediation:['Remediation',8],EvidenceChecks:['Evidence checks',1],ReviewActions:['Review actions',1],PackReview:['Packed dependencies',1],DeclarationReview:['Declaration checks',1],LockReview:['Lock checks',1],GapReview:['Open gaps',0],ProjectLinks:['Project links',6],Membership:['Solution membership',3],Hygiene:['Project hygiene',5],Exceptions:['Exceptions',2]};
+const views={RestoreReview:['Restore targets',1],OwnerHints:['Owner hints',1],FrameworkReview:['Framework groups',1],DeclarationMatches:['Declaration matches',1],SolutionScope:['Solution scope',1],BuildRules:['Build rules',7],AlternateRestore:['Alternate restore',1],FollowUp:['Follow-up',1],Remediation:['Remediation',8],RetainedChecks:['Retained checks',1],EvidenceChecks:['Evidence checks',1],ReviewActions:['Review actions',1],PackReview:['Packed dependencies',1],DeclarationReview:['Declaration checks',1],LockReview:['Lock checks',1],GapReview:['Open gaps',0],ProjectLinks:['Project links',6],Membership:['Solution membership',3],Hygiene:['Project hygiene',5],Exceptions:['Exceptions',2]};
 let current,page;
 function display(){
  const {fields,rows}=tables[current],index=views[current][1],q=$('input').value.trim().toLowerCase(),filter=$('select').value;
@@ -66,5 +66,5 @@ for(const [key,[title]] of Object.entries(views)){
 $('#prev').onclick=()=>{page--;display()};$('#next').onclick=()=>{page++;display()};
 $('input').oninput=$('select').onchange=()=>{page=0;display()};
 $('#reset').onclick=()=>{$('input').value='';openTab(current)};
-openTab('Remediation');
+openTab(tables.FollowUp.rows.length?'FollowUp':'Remediation');
 </script></body></html>
