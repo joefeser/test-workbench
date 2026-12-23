@@ -12,8 +12,12 @@ B reads verified retained build outputs and lockfiles, and reads local staged
 .nupkg manifests for exact resolved versions. Staged files are not part of
 the historical snapshot. Repository metadata is a hint, not verified origin.
 No new workflow parsing, network request or build occurs in B.
-For sequence parser diagnostics, T on one affected checkout uses the newer
-parser on a fresh workflow scan. R preserves unchanged older generations.
+For the package-evidence profile, Refresh-Workflows.cmd (menu D) selects
+only sequence parser failures from the latest successful scan receipts.
+Allow network access only when appropriate for the saved Git/restore mode.
+Verify the checkout list before confirming Y. Trusted builds can execute code.
+No fast-forward. Other checkouts reuse retained evidence. R preserves older
+unchanged generations. T still rescans a single checkout.
 Do not use F just to update the parser.
 Needs review, Static evidence and Information only divide the baseline gaps.
 Scan coverage can show multiple reasons per repository. Project links are
