@@ -14,6 +14,13 @@ the historical snapshot. Repository metadata is a hint, not verified origin.
 No new workflow parsing, network request or build occurs in B.
 For the package-evidence profile, Refresh-Workflows.cmd (menu D) selects
 only sequence parser failures from the latest successful scan receipts.
+Refresh-Outputs.cmd (menu O) selects checkouts where a retained .deps.json
+confirms an unsupported reference assembly diagnostic. Other gaps can remain.
+ReviewCounts.txt lists overlapping Reference guard reasons. ReviewActions.csv
+shows which checks prevented informational classification.
+PackHintReview.csv lists configured hints without an observed producer.
+A workflow hint alone does not establish package publication.
+Cleanup retries temporary failures only in the current report's copies folder.
 Allow network access only when appropriate for the saved Git/restore mode.
 Verify the checkout list before confirming Y. Trusted builds can execute code.
 No fast-forward. Other checkouts reuse retained evidence. R preserves older
