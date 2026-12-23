@@ -230,6 +230,8 @@ addButton('#quick','Warnings','Verification warnings',issues,()=>shortcut('Warni
 function frameworks(v,row){return v.rows===edges?frameworksByRepo.get(row[0]):row[v.tfm];}
 function render(){
  const v=views[view], needle=$('#search').value.trim().toLowerCase();
+ const exactField={'Project links':1,'Membership':2,'Producer checks':0,'Gap details':2}[view];
+ const exact=exactField!=null&&/^".+"$/.test(needle);
  const repo=$('#repo').value,pkg=$('#pkg').value,tfm=$('#tfm').value,state=$('#state').value;
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.key===phase);
  for(const b of document.querySelectorAll('#tabs button,#evidenceTabs button'))b.setAttribute('aria-pressed',b.dataset.key===view);
@@ -249,6 +251,7 @@ function render(){
   if(repo&&r[v.repo]!==repo||state&&r[v.category??9]!==state)return false;
   if(pkg&&(v.rows===catalog?!packagesByRepo.get(r[1])?.has(pkg):r[v.pkg]!==pkg))return false;
   if(tfm&&!(frameworks(v,r)||'').split('; ').includes(tfm))return false;
+  if(exact)return r[exactField].toLowerCase()===needle.slice(1,-1);
   return !needle||(v.rows===tasks?review.get(r):r).join(' ').toLowerCase().includes(needle);
  });
  showPage(0);
@@ -277,14 +280,31 @@ function showPage(index){
   row.forEach((v,i)=>{
    const td=el('td');
    if(view==='Review actions'&&i===1){
-    const targets=v==='Original check'?['Gap details']:v.split(' + ');
-    if(row[2]==='scan-coverage'&&!targets.includes('Scan coverage'))targets.push('Scan coverage');
-    for(const target of targets){
-     const open=el('button',target);
+    const [subject,focus,kind]=row;
+    const pack=kind.startsWith('pack-dependency-');
+    const repo=pack?subject.slice(0,subject.lastIndexOf('/')):subject;
+    const id=pack?subject.slice(subject.lastIndexOf('/')+1):'';
+    const targets=[];
+    if(kind==='scan-coverage'){
+     for(const name of ['Build outputs','Workflows','Scan coverage']){
+      if(views[name].rows.some(r=>r[0]===repo))targets.push(name);
+     }
+    }else if(kind==='solution-membership')targets.push('Membership');
+    else if(kind==='producer-unknown')targets.push('Producer checks');
+    else if(kind==='closure-coverage')targets.push('Closure');
+    else if(pack&&focus==='Pack reference')targets.push('Project links');
+    else if(pack&&focus==='Pack rules')targets.push('Membership');
+    if(!targets.length)targets.push('Gap details');
+    for(const [index,target] of targets.entries()){
+     const open=el('button',index?target:focus);
+     open.title='Open '+target;
      open.onclick=()=>{
-      switchView(target,'','',target==='Gap details'?row[2]:'');
-      if(views[target].repo===0)$('#repo').value=row[0];
-      else $('#search').value=row[0];
+      switchView(target,'','',target==='Gap details'?kind:'');
+      if(views[target].repo===0){
+       $('#repo').value=repo;
+       if(!$('#repo').value)$('#search').value=repo;
+       else if(pack)$('#search').value='"'+id+'"';
+      }else $('#search').value='"'+subject+'"';
       render();
      };
      td.append(open);
