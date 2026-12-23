@@ -7,6 +7,14 @@ Run Review-Cache.cmd only. RefreshPlan.csv suggests one next step per
 unexplained check. Targeted refresh is conditional on fixing the listed
 prerequisite. Nothing in the plan fetches, rebuilds or changes a checkout.
 OwnershipFamilies.csv groups related release requests, not proven owners.
+ReleaseRequests.csv batches outstanding ownership checks by family and
+version. Verify every ID individually. FrameworkReview.csv retains raw
+consumer spellings alongside equivalent NuGet targets. Manifest groups
+remain separate. PackageUsage.csv shows mapped solution scope and
+purpose hints, never proof of publication or inactivity.
+In RefreshPlan.csv, Cache investigation means inspect retained evidence
+first. The Evidence column distinguishes exact sites from context.
+Human decision means confirm intent or scope; neither route runs a scan.
 RepositoryReview.csv collects cases and possible path changes per checkout.
 PackageUsage.csv distinguishes graph consumers from hints. No observed
 consumer does not mean unused. Use Follow-up > Plan for a single case.
