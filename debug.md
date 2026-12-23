@@ -90,4 +90,16 @@ Import-Csv .\OpenGaps.csv |
     Sort-Object Count -Descending |
     Select-Object Count, Name
 
+
+!
+
+Import-Csv .\DeclarationReview.csv |
+    Group-Object 'Evaluated restore' |
+    Select-Object Count, Name |
+    Format-List
+
+
+
+
+
 ```
