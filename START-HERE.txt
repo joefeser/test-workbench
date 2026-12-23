@@ -3,6 +3,16 @@ UA ESTATE WORKBENCH    Private planning    TraceMap CLI + UA 7c1f181
 For the package-evidence profile, double-click Review-Cache.cmd to review
 the last completed snapshot. B is the equivalent menu choice for either
 profile. No new scan, feed access, Git fetch, restore or build is required.
+Review-Cache.cmd uses the saved snapshot. In Remediation filter by evidence
+state, then open Checks (EvidenceChecks.csv). Start with Unexplained.
+Unexplained: evidence is missing, ambiguous or conflicting.
+Explained: evidence points to a limitation or scope difference.
+Verified: only the named observation was confirmed, not the entire project.
+Cases inherit the least certain finding. Checks may outnumber findings.
+A staged manifest is not a release receipt. Historical comparisons use
+resolved versions with local archives only. No state changes baseline gaps,
+upgrade authority, package ownership, repository order or assignments.
+
 Run Review-Cache.cmd first. ReviewBrief.txt separates default evidence
 from alternate matches. DeclarationMatches.csv compares project/package
 IDs once across frameworks. Other direct matches were not in that project's
