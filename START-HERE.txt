@@ -3,6 +3,13 @@ UA ESTATE WORKBENCH    Private planning    TraceMap CLI + UA 7c1f181
 For the package-evidence profile, double-click Review-Cache.cmd to review
 the last completed snapshot. B is the equivalent menu choice for either
 profile. No new scan, feed access, Git fetch, restore or build is required.
+Refresh-Restore.cmd (U) previews only retained closure and unqualified
+declaration gaps without an assets capture. Requires the saved restore or
+build mode. Confirm trusted copies and any necessary network use. The batch
+does not fast-forward originals. Other scans are reused.
+Check ReviewBrief.txt, Restore targets, Framework groups and Owner hints.
+Sites and Locks link to project-level evaluated restore observations.
+After a capture use T for an intentional retry if a project was missing.
 For a cache-only review run Review-Cache.cmd, not Refresh-Outputs.cmd.
 ReviewBrief.txt gives aggregate counts only. Each ReviewActions.csv row
 has one focus. Open its focus button in Report.html to inspect the evidence.
