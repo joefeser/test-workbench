@@ -98,7 +98,12 @@ Import-Csv .\DeclarationReview.csv |
     Select-Object Count, Name |
     Format-List
 
+    
 
+Import-Csv .\Membership.csv |
+    Where-Object Membership -ne 'Listed' |
+    Select-Object Project, Membership, Role |
+    Format-List
 
 
 
