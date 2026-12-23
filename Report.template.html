@@ -144,7 +144,7 @@ const views={
 if(insights){
  $('#evidenceTabs').hidden=false;
  for(const [name,key,category,repo] of [
-  ['Remediation','Remediation',2],['Solution scope','SolutionScope',1,0],['Build rules','BuildRules',7,0],['Alternate restore','AlternateRestore',1,0],['Review actions','ReviewActions',1],
+  ['Remediation','Remediation',2],['Declaration matches','DeclarationMatches',1,0],['Solution scope','SolutionScope',1,0],['Build rules','BuildRules',7,0],['Alternate restore','AlternateRestore',1,0],['Review actions','ReviewActions',1],
   ['Restore targets','RestoreReview',1,0],['Owner hints','OwnerHints',1],['Framework groups','FrameworkReview',1,0],
   ['Packed dependencies','PackReview',1,0],['Declaration checks','DeclarationReview',1,0],['Lock checks','LockReview',1,0],
   ['Build outputs','OutputReview',1,0],['Workflows','WorkflowReview',1,0],
@@ -233,7 +233,7 @@ addButton('#quick','Warnings','Verification warnings',issues,()=>shortcut('Warni
 function frameworks(v,row){return v.rows===edges?frameworksByRepo.get(row[0]):row[v.tfm];}
 function render(){
  const v=views[view], needle=$('#search').value.trim().toLowerCase();
- const exactField={'Review actions':6,'Packed dependencies':8,'Declaration checks':6,'Lock checks':6,'Framework groups':8,'Owner hints':7,'Project links':1,'Membership':2,'Producer checks':0,'Gap details':2}[view];
+ const exactField={'Review actions':6,'Packed dependencies':8,'Declaration checks':6,'Declaration matches':7,'Lock checks':6,'Framework groups':8,'Owner hints':7,'Project links':1,'Membership':2,'Producer checks':0,'Gap details':2}[view];
  const exact=exactField!=null&&/^".+"$/.test(needle);
  const repo=$('#repo').value,pkg=$('#pkg').value,tfm=$('#tfm').value,state=$('#state').value;
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.key===phase);
@@ -290,7 +290,7 @@ function showPage(index){
      td.append(btn);
     };
     openCase('Review actions',v);
-    for(const [name,label] of [['Packed dependencies','Manifest'],['Declaration checks','Sites'],['Lock checks','Locks'],['Owner hints','Owners'],['Framework groups','Groups']]){
+    for(const [name,label] of [['Packed dependencies','Manifest'],['Declaration checks','Sites'],['Declaration matches','Matches'],['Lock checks','Locks'],['Owner hints','Owners'],['Framework groups','Groups']]){
      if(views[name].rows.some(r=>r[views[name].headers.indexOf('Case')]===v))openCase(name,label);
     }
    }else if(view==='Review actions'&&i===1){
