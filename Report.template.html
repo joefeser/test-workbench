@@ -33,6 +33,9 @@ button,input,select{color:inherit;background:white;font:inherit;border:1px solid
 td.reason summary span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#23394a}
 td.reason details div{max-height:30vh;overflow:auto}
 td.reason details small{margin-top:6px}
+#evidenceTabs[hidden]{display:none}
+#evidenceTabs{background:#f1f7f6}
+#quick a{color:var(--teal);font-size:13px}
 </style></head><body>
 <header><div class="bar"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 9 16 3l13 6-13 6zM3 16l13 6 13-6M3 23l13 6 13-6"/></svg><span class="brand">Modernization Kit</span><small>Upgrade Authority / 7c1f181</small><span class="tag spacer" id="mode"></span><span class="tag">Review only</span></div></header>
 <main>
@@ -44,6 +47,7 @@ td.reason details small{margin-top:6px}
 <section id="phases"><div class="line"><h2>Dependency phases</h2><small class="spacer">Observed producer order · publication must be verified separately</small></div>
 <nav aria-label="Select phase"></nav><p id="context"></p></section>
 <section><div class="tabs" id="tabs"></div>
+<div class="tabs" id="evidenceTabs" hidden></div>
 <div class="controls"><input type="search" id="search" aria-label="Search" placeholder="Find a repository, package or framework">
 <select id="repo" aria-label="Repository"></select><select id="pkg" aria-label="Package"></select><select id="tfm" aria-label="Framework"></select>
 <select id="state" aria-label="Review queue"></select><button id="reset">Reset</button></div>
@@ -60,6 +64,7 @@ td.reason details small{margin-top:6px}
 <script>
 'use strict';
 const data=/*DATA*/;
+const insights=/*EVIDENCE*/null;
 const $=s=>document.querySelector(s);
 const {tasks,catalog,edges,gaps,omitted,depth}=data;
 const review=new Map(tasks.map((r,i)=>[r,data.reviewRows[i]]));
@@ -100,12 +105,15 @@ for(const [text,state] of [[total('Review')+' Phase 1 upgrade candidates','Revie
  $('#summary').append(button,' · ');
 }
 $('#summary').append('No upgrade approved.');
-if(data.live)$('#stamp').textContent=(data.summary.online?'Network enabled':'Offline')+' · '+data.summary.scanned+' scans · '+data.summary.cached+' cached · '+data.time;
+if(insights?.historical)$('#stamp').textContent='Offline review · Snapshot '+insights.at+' · No rescan';
+else if(data.live)$('#stamp').textContent=(data.summary.online?'Network enabled':'Offline')+' · '+data.summary.scanned+' scans · '+data.summary.cached+' cached · '+data.time;
 $('#policy').textContent=data.policy+' · Calculated reflects compatibility and supplied policies only, not approval. Available versions reflect catalog evidence. Current means the declared pin. Internal prefixes are hints only. '+data.prefix;
 $('#digest').textContent='Graph SHA-256 '+data.digest;
 const alerts=[data.summary?.target?'Only '+data.summary.target+' refreshed. Other snapshots have unchecked freshness':'',data.summary?.absent?'Absent assignments: '+data.summary.absent:'',data.planError,data.catalogNote,missing?missing+(missing===1?' repository without a plan':' repositories without plans'):'',skips?'Skipped checkouts: '+skips:'',unordered?unordered+' repositories with uncertain ordering or cycles':''].filter(Boolean);
 const missingProducers=catalog.filter(r=>r[5]?.includes('Producer not found')).length;
 if(missingProducers)alerts.push('Producer not found: '+missingProducers+' (Repositories)');
+if(insights?.problem)alerts.push(insights.problem);
+if(insights?.totals.Exceptions)alerts.push('Incomplete cached evidence: '+insights.totals.Exceptions+' exceptions');
 if(alerts.length){$('#warning').hidden=false;$('#warning').textContent=alerts.join(' · ')+'. Check coverage and blockers before handing off.';}
 for(const [label,num,sub,destination,filter] of [
  data.live?['Repository coverage',data.summary.covered+' / '+omitted.filter(x=>['scanned','skipped'].includes(x[1])).length,'Scanned or reused / in scope','Scope & scans']:['Repository coverage',(catalog.length-missing)+' / '+catalog.length,'With plans / in graph','Repositories'],
@@ -133,6 +141,26 @@ const views={
  'Evidence gaps':{rows:gaps,headers:['Kind','Subject','Detail'],global:true},
  'Scope & scans':{rows:omitted,headers:['Repository','Status','Reason'],global:true}
 };
+if(insights){
+ $('#evidenceTabs').hidden=false;
+ for(const [name,key,category,repo] of [
+  ['Comparison','Comparison'],['Gap details','Disposition',1],
+  ['Scan coverage','CoverageReview',2,0],['Project hygiene','Hygiene',5,0],
+  ['Membership','Membership',6,0],['Project links','ProjectLinks',10,0],['Exceptions','Exceptions',2,0]
+ ]){
+  const {fields:headers,rows}=insights.tables[key];
+  views[name]={headers,rows,category,repo,extra:true,global:true};
+ }
+ for(const [name,label] of [['Review','Needs review'],['Observed','Static evidence'],['Information','Information only']]){
+  const rows=insights.tables.Disposition.rows.filter(r=>r[0]===name);
+  views[label]={...views['Gap details'],rows,shortcut:true};
+  addButton('#quick',label,label,rows.length,()=>shortcut(label));
+ }
+ for(const [url,label] of [['ReviewCounts.txt','Counts'],['Baseline.html','Original report']]){
+  if(!insights.historical&&url==='Baseline.html')continue;
+  const link=el('a',label);link.href=url;$('#quick').append(link);
+ }
+}
 for(const v of Object.values(views))if(v.rows===tasks)Object.assign(v,{repo:1,pkg:3,tfm:2});
 const scopeTests={
  Skipped:r=>r[1]==='skipped',
@@ -172,8 +200,9 @@ function switchView(name,level,filter='',queue=''){
   $('#'+key).hidden=!v.options[key];
   choices('#'+key,label,[...(v.options[key]||[])]);
  }
- $('#state').hidden=v.rows!==tasks;
- choices('#state','All queues',v.allow||Object.keys(queues));
+ $('#state').hidden=v.rows!==tasks&&v.category==null;
+ if(v.category!=null)choices('#state','All: '+v.headers[v.category],v.rows.map(r=>r[v.category]));
+ else choices('#state','All queues',v.allow||Object.keys(queues));
  $('#state').value=queue;
  render();
 }
@@ -192,7 +221,7 @@ function addButton(parent,id,label,count,click){
 for(const [id,label,n] of [['','All phases',catalog.length],...sizes.map((n,i)=>[String(i+1),'Phase '+(i+1),n]),...(unordered?[['Blocked','Unordered',unordered]]:[])]){
  addButton('nav',id,label,n,()=>switchView(id==='Blocked'?'Blockers':views[view].global||view==='Blockers'?'Assignments':view,id));
 }
-for(const [name,v] of Object.entries(views))addButton('#tabs',name,name,v.count??v.rows.length,()=>switchView(name));
+for(const [name,v] of Object.entries(views))if(!v.shortcut)addButton(v.extra?'#evidenceTabs':'#tabs',name,name,v.count??v.rows.length,()=>switchView(name));
 for(const [name,test] of Object.entries(scopeTests))addButton('#quick',name,name,omitted.filter(test).length,()=>shortcut('Scope & scans',name));
 addButton('#quick','Blockers','Ordering blockers',unordered,()=>shortcut('Blockers'));
 addButton('#quick','Warnings','Verification warnings',issues,()=>shortcut('Warnings'));
@@ -201,9 +230,9 @@ function render(){
  const v=views[view], needle=$('#search').value.trim().toLowerCase();
  const repo=$('#repo').value,pkg=$('#pkg').value,tfm=$('#tfm').value,state=$('#state').value;
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.key===phase);
- for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',b.dataset.key===view);
+ for(const b of document.querySelectorAll('#tabs button,#evidenceTabs button'))b.setAttribute('aria-pressed',b.dataset.key===view);
  for(const b of document.querySelectorAll('#quick button'))b.setAttribute('aria-pressed',b.dataset.key===(scope||view));
- $('#context').textContent=view==='Blockers'?'Unordered repositories only. Inspect upstream evidence and cycles in Concerns. Verification warnings alone do not block sequencing.':
+ $('#context').textContent=v.extra?view+' · Static observations do not establish published package contents or authorize changes. Original gaps and ordering are unchanged.':view==='Blockers'?'Unordered repositories only. Inspect upstream evidence and cycles in Concerns. Verification warnings alone do not block sequencing.':
   view==='Warnings'?'Verify and Investigate rows need evidence or policy checks. See Blockers for unordered repositories.':
   phase==='1'?'No observed upstream. Review = proposed upgrade. Verify = evidence only. Missing locks or producers can hide dependencies.':
   phase==='Blocked'?'Resolve upstream evidence gaps or cycles before sequencing.':
@@ -215,7 +244,7 @@ function render(){
   if(view==='Blockers'&&r[0]!=='Blocked')return false;
   if(v.allow&&!v.allow.includes(r[9]))return false;
   if(phase&&phaseOf.get(r[v.repo])!==phase)return false;
-  if(repo&&r[v.repo]!==repo||state&&r[9]!==state)return false;
+  if(repo&&r[v.repo]!==repo||state&&r[v.category??9]!==state)return false;
   if(pkg&&(v.rows===catalog?!packagesByRepo.get(r[1])?.has(pkg):r[v.pkg]!==pkg))return false;
   if(tfm&&!(frameworks(v,r)||'').split('; ').includes(tfm))return false;
   return !needle||(v.rows===tasks?review.get(r):r).join(' ').toLowerCase().includes(needle);
@@ -245,7 +274,11 @@ function showPage(index){
   const line=el('tr');
   row.forEach((v,i)=>{
    const td=el('td');
-   if(queue&&i===7){
+   if(view==='Comparison'&&i===0){
+    const open=el('button',v);open.onclick=()=>switchView('Gap details','','',v);td.append(open);
+   }else if(views[view].extra&&v?.length>160){
+    const detail=el('details');detail.append(el('summary',v.slice(0,90)+'…'),el('div',v));td.append(detail);
+   }else if(queue&&i===7){
     td.className='reason';
     const [reason,...links]=v;
     if(reason.length>60||links.some(Boolean)){
@@ -293,5 +326,5 @@ $('#last').onclick=()=>showPage(Infinity);
 $('#size').onchange=()=>showPage(0);
 $('.controls').oninput=render;
 $('#reset').onclick=()=>{resetFilters();render();};
-switchView(view,phase);
+if(insights?.historical)switchView('Comparison','');else switchView(view,phase);
 </script></body></html>

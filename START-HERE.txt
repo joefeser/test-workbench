@@ -3,8 +3,11 @@ UA ESTATE WORKBENCH    Private planning    TraceMap CLI + UA 7c1f181
 For the package-evidence profile, double-click Review-Cache.cmd to review
 the last completed snapshot. B is the equivalent menu choice for either
 profile. No new scan, feed access, Git fetch, restore or build is required.
-The new report folder contains CacheReview.html, the baseline Report.html,
-counts in ReviewCounts.txt, and CSV exports for each review view.
+Report.html opens on Comparison. Click a gap type to inspect the evidence.
+Needs review, Static evidence and Information only divide the baseline gaps.
+Scan coverage can show multiple reasons per repository. Project links are
+counted separately. Baseline.html preserves the historical report view.
+ReviewCounts.txt contains counts only. Each review view also has a CSV.
 Review exceptions before relying on coverage. A project link is a static
 observation, not a dependency extracted from a published package. No direct
 ProjectReference is not proof of an empty dependency list. Projects absent
