@@ -35,6 +35,8 @@ for(const name of ['Baseline repositories','Verified caches','Observed phases','
  add(add($('#metrics'),'div',name),'strong',totals[name]);
 const views={RestoreReview:['Restore targets',1],OwnerHints:['Owner hints',1],FrameworkReview:['Framework groups',1],DeclarationMatches:['Declaration matches',1],SolutionScope:['Solution scope',1],BuildRules:['Build rules',7],AlternateRestore:['Alternate restore',1],FollowUp:['Follow-up',1],RefreshPlan:['Refresh plan',1],PackageUsage:['Package usage',1],OwnershipFamilies:['Ownership families',1],RepositoryReview:['Repository review',1],Remediation:['Remediation',8],RetainedChecks:['Retained checks',1],EvidenceChecks:['Evidence checks',1],ReviewActions:['Review actions',1],PackReview:['Packed dependencies',1],DeclarationReview:['Declaration checks',1],LockReview:['Lock checks',1],GapReview:['Open gaps',0],ProjectLinks:['Project links',6],Membership:['Solution membership',3],Hygiene:['Project hygiene',5],Exceptions:['Exceptions',2]};
 views.ReleaseRequests=['Release requests',1];
+views.DecisionWorksheet=['Decision worksheet',1];
+views.Readiness=['Readiness',1];
 let current,page;
 function display(){
  const {fields,rows}=tables[current],index=views[current][1],q=$('input').value.trim().toLowerCase(),filter=$('select').value;

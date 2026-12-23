@@ -6,6 +6,13 @@ profile. No new scan, feed access, Git fetch, restore or build is required.
 Run Review-Cache.cmd only. RefreshPlan.csv suggests one next step per
 unexplained check. Targeted refresh is conditional on fixing the listed
 prerequisite. Nothing in the plan fetches, rebuilds or changes a checkout.
+Readiness.csv separates saved Phase 1 upgrade review candidates from
+evidence-only work and other queues. These are historical assignments,
+not approvals. Check Exceptions.csv and current prerequisites first.
+DecisionWorksheet.csv collects human questions. Keep answers separately:
+each review produces a fresh worksheet and never imports answers.
+ProjectLinks.csv includes XML metadata. A possible move or a staged
+producer candidate does not establish a path, release or owner.
 OwnershipFamilies.csv groups related release requests, not proven owners.
 ReleaseRequests.csv batches outstanding ownership checks by family and
 version. Verify every ID individually. FrameworkReview.csv retains raw
